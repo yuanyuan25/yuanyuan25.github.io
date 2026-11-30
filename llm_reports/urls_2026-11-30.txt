@@ -1,0 +1,50 @@
+[OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms] | https://arxiv.org/abs/2611.34232
+[ACAP: Asynchronous Coding Agents for Efficient Robot Control] | https://arxiv.org/abs/2611.31205
+[Don't Sleep, Keep Watch: Proactive Perception for Computer-Use Agents] | https://arxiv.org/abs/2611.28947
+[3AGameFactory-Motion: Agentic Rigging and Reliable Complex Motion Generation for Diverse 3D Assets] | https://arxiv.org/abs/2611.30013
+[VibeVideoAgent: Closing the Perceptual Loop for Code-Driven Video Generation] | https://arxiv.org/abs/2611.34237
+[Self-Evolving Evaluation Environments for Computer-Use Agents] | https://arxiv.org/abs/2611.30962
+[PyRUA-Dex: Learning Programmatic Policies for Dexterous Bimanual Manipulation with Coding Agents] | https://arxiv.org/abs/2611.33144
+[AutoPILOT: A Visual Agent Harness for Real-Time Gameplay] | https://arxiv.org/abs/2611.28202
+[PartAgent: Agentic 3D Part Segmentation via Expert Integration and Closed-Loop Refinement] | https://arxiv.org/abs/2611.32554
+[StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation] | https://arxiv.org/abs/2611.34290
+[Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation] | https://arxiv.org/abs/2611.34907
+[Playfulness as Feedback for Agentic Game Development] | https://arxiv.org/abs/2611.33457
+[Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control] | https://arxiv.org/abs/2611.29897
+[Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness] | https://arxiv.org/abs/2611.31201
+[WorldLeague: Benchmarking Physical Agency] | https://arxiv.org/abs/2611.30989
+[Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models] | https://arxiv.org/abs/2611.34813
+[Non-penetrating World Models] | https://arxiv.org/abs/2611.27963
+[A Glimpse of Training VLMs as Foundation Models for Robotic Manipulation] | https://arxiv.org/abs/2611.29338
+[Innata-0: A Native Embodied World System with Model-Agent Co-Design] | https://arxiv.org/abs/2611.30254
+[ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step] | https://arxiv.org/abs/2611.26389
+[S-Mind: Internalizing Multi-View Geometry for Spatial Intelligence] | https://arxiv.org/abs/2611.28649
+[ProxyGenBench: Benchmarking Proxy-Guided Video Generation] | https://arxiv.org/abs/2611.34457
+[Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies] | https://arxiv.org/abs/2611.33010
+[Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts] | https://arxiv.org/abs/2611.28732
+[World Models as Native Latent Action Models] | https://arxiv.org/abs/2611.30898
+[Plan4D: Generative Plannable 4D Worlds] | https://arxiv.org/abs/2611.26516
+[Reading the Unreadable: Text-Aware Image Super-Resolution Needs Reasoning] | https://arxiv.org/abs/2611.15449
+[HOG-WAM: Improving Visual Robustness through Future Gradient Prediction] | https://arxiv.org/abs/2611.34811
+[Sage-Med: Scaling Medical Multimodal Intelligence] | https://arxiv.org/abs/2611.34575
+[Antom 3-in-1 Transformer: A Payment Foundation Model] | https://arxiv.org/abs/2611.25403
+[What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models] | https://arxiv.org/abs/2611.31619
+[WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce] | https://arxiv.org/abs/2611.30662
+[Clover-35B-A3B-Preview Technical Report] | https://arxiv.org/abs/2611.24636
+[Beam Model Technical Report] | https://arxiv.org/abs/2611.26358
+[Let the Fixer Decide: Training a Code Localizer from the Fixer's Likelihood] | https://arxiv.org/abs/2611.12164
+[Improving and Expanding Video Editing Capabilities Without Videos] | https://arxiv.org/abs/2611.34941
+[Learning Video Foresight Reasoning from Unlabeled Videos via On-Policy Self-Distillation] | https://arxiv.org/abs/2611.26954
+[Composable Soft-Prompt Distillation of RL Experts: Toward Continual Post-Training] | https://arxiv.org/abs/2611.27376
+[LingSante MedGuard Technical Report] | https://arxiv.org/abs/2611.25509
+[KMed-31B Technical Report] | https://arxiv.org/abs/2611.28719
+[Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe] | https://arxiv.org/abs/2611.32884
+[Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability] | https://arxiv.org/abs/2611.34051
+[Rewirable Circuits in Transformers with Loom Attention] | https://arxiv.org/abs/2611.30634
+[cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction] | https://arxiv.org/abs/2611.27193
+[Mixture-of-Loops Transformer] | https://arxiv.org/abs/2611.34923
+[DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers] | https://arxiv.org/abs/2611.30844
+[MemOnce: A Scalable Memory Architecture for Large Language Models] | https://arxiv.org/abs/2611.27973
+[DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding] | https://arxiv.org/abs/2611.34420
+[Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals] | https://arxiv.org/abs/2611.31094
+[ShowNow: Fine-Grained Speculative Streaming for Responsive World Models] | https://arxiv.org/abs/2611.34693
