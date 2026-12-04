@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-04",
+  "passed": true,
+  "checks": [
+    {
+      "width": 1500,
+      "entry": true,
+      "search": true,
+      "return": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "entry": true,
+      "search": true,
+      "return": true,
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "entry": true,
+      "search": true,
+      "return": true,
+      "noOverflow": true
+    }
+  ],
+  "svgBounds": true,
+  "errors": []
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="980" viewBox="0 0 960 980" role="img" aria-labelledby="title desc">
+<title id="title">X-Harness：训练时演化，测试时闭环执行</title>
+<desc id="desc">训练阶段，VLM依据失败反馈修订程序，经过配对回归检查后冻结。测试阶段，实时观察进入程序，程序调用VLA或运动原语，执行反馈回到程序；必要时调用多轮VLM救援。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#41675c"/></marker>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;fill:#183e32}.title{font-size:32px;font-weight:700}.heading{font-size:25px;font-weight:650}.body{font-size:22px}.small{font-size:20px;fill:#52695f}.box{fill:#fff;stroke:#98b4a8;stroke-width:2}.flow{fill:none;stroke:#41675c;stroke-width:2.5;marker-end:url(#arrow)}.dashed{stroke-dasharray:7 5}</style>
+</defs>
+<rect width="960" height="980" rx="22" fill="#f7f8f3"/>
+<text x="40" y="55" class="title">X-Harness：把可复用推理写成程序</text>
+<text x="40" y="91" class="small">模型权重冻结 · 程序可演化 · 执行始终读取新反馈</text>
+<rect x="26" y="120" width="908" height="320" rx="16" fill="#e8f0e9"/>
+<text x="48" y="159" class="heading">准备阶段：只用训练回合演化与选择</text>
+<rect x="48" y="185" width="250" height="106" rx="12" class="box"/>
+<text x="173" y="221" text-anchor="middle" class="heading">VLM 生成 / 修订</text>
+<text x="173" y="255" text-anchor="middle" class="body">程序、失败日志、笔记</text>
+<path d="M298 238 H342" class="flow"/>
+<rect x="346" y="185" width="250" height="106" rx="12" class="box"/>
+<text x="471" y="221" text-anchor="middle" class="heading">运行训练回合</text>
+<text x="471" y="255" text-anchor="middle" class="body">同种子配对评测候选</text>
+<path d="M596 238 H640" class="flow"/>
+<rect x="644" y="185" width="266" height="106" rx="12" class="box"/>
+<text x="777" y="221" text-anchor="middle" class="heading">回归检查</text>
+<text x="777" y="255" text-anchor="middle" class="body">新增成功 / 破坏旧成功</text>
+<path d="M777 291 V331 H173 V295" class="flow"/>
+<text x="473" y="366" text-anchor="middle" class="body">接受后更新；拒绝后仍可提取有用修复</text>
+<text x="473" y="403" text-anchor="middle" class="small">典型尝试 4–8 轮；更长并不保证继续提高</text>
+<path d="M480 440 V483" class="flow"/>
+<rect x="298" y="487" width="364" height="57" rx="12" fill="#234e3e"/>
+<text x="480" y="524" text-anchor="middle" style="font-size:24px;font-weight:650;fill:white">冻结程序与配置，再进入盲测</text>
+<rect x="26" y="573" width="908" height="330" rx="16" fill="#edf0f6"/>
+<text x="48" y="615" class="heading">测试阶段：闭环代码协调工具与动作</text>
+<rect x="48" y="650" width="235" height="105" rx="12" class="box"/>
+<text x="165" y="688" text-anchor="middle" class="heading">实时观察 + 感知</text>
+<text x="165" y="724" text-anchor="middle" class="body">图像、机器人状态</text>
+<path d="M283 702 H326" class="flow"/>
+<rect x="330" y="650" width="252" height="105" rx="12" class="box"/>
+<text x="456" y="688" text-anchor="middle" class="heading">冻结的策略程序</text>
+<text x="456" y="724" text-anchor="middle" class="body">记忆、验证、分支、重试</text>
+<path d="M582 702 H625" class="flow"/>
+<rect x="629" y="650" width="281" height="105" rx="12" class="box"/>
+<text x="769" y="688" text-anchor="middle" class="heading">VLA / 运动原语</text>
+<text x="769" y="724" text-anchor="middle" class="body">执行动作并返回结果</text>
+<path d="M769 755 V791 H165 V759" class="flow"/>
+<text x="469" y="825" text-anchor="middle" class="small">常规循环：Offline，零测试时 VLM 调用</text>
+<path d="M456 650 V633 H922 V859 H912" class="flow dashed"/>
+<rect x="632" y="832" width="278" height="54" rx="10" fill="#fff4db" stroke="#bc9f63"/>
+<text x="771" y="867" text-anchor="middle" class="body">失败触发 → 多轮 VLM 救援</text>
+<text x="45" y="941" class="small">读图提示：Offline ≠ 开环；多轮救援 ≠ 每个控制步都调用 VLM</text>
+<text x="45" y="968" style="font-size:16px;fill:#73877b">依据 arXiv:2611.34778v1 §3、§5 与官方参考实现重绘 · Yuan’s Notes</text>
+</svg>

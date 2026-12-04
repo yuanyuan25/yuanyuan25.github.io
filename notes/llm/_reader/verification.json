@@ -1,13 +1,13 @@
 {
-  "date": "2026-10-14",
+  "date": "2026-12-04",
   "passed": true,
   "unchangedCurrentAssets": 97,
   "originalImageReferences": 90,
-  "currentUniqueNoteImageReferences": 91,
-  "htmlPages": 20,
-  "localLinksVerified": 1467,
+  "currentUniqueNoteImageReferences": 92,
+  "htmlPages": 21,
+  "localLinksVerified": 1601,
   "fontResourcesVerified": 60,
-  "compiledFormulas": 1125,
+  "compiledFormulas": 1150,
   "math": {
     "checks": [
       {
