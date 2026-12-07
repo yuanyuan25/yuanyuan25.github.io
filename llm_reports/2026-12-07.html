@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+  <title>大模型周报 | 2026-12-07</title>
+  <!-- 周报结构基准为 2026-05-25（第21周）：统计、本周核心趋势、粘性分类按钮、分类正文。
+       直接生成日期 HTML；顶部主站导航保持静态，不使用独立阅读器。
+       保留原有占位符；CORE_TRENDS 填本期趋势的 li 列表，不能复制旧周新闻。
+       TOC 仍填 li/a 列表，每个 href 必须对应 SECTIONS 中的 id；同步 VLA/VLM 与 Infra 分类。
+       保留基础架构创新，覆盖优化器、网络结构、注意力机制和表示方法。
+       Infra 独立覆盖分布式训练、通信优化、算子与编译器、推理服务和资源调度。
+       按主要贡献区分算法和系统；有系统集成不自动归入 Infra。
+       论文卡片按主要研究问题单独归类，分类数量之和应等于总论文数。
+       每张卡片的 paper-header 先放标题，再放唯一的 paper-meta 信息行。
+       有完整精读时用 paper-title-row 包住 paper-title 与 reading-link，按钮放标题行最右侧。
+       日期（论文首次发布）、可确认的团队/机构、分类和主题 tag、arXiv 链接、HF 热度、
+       important-badge 均放入 paper-meta，桌面并排、手机自然换行；reading-link 不放入元数据行。
+       团队必须注明来源；缺失时省略，不用提交者身份推测机构；HF 热度保留本期快照。
+       精读链接说明和校订日期可放 title 属性，不另起 paper-reading 一行。
+       标识示例：<span>📅 <time datetime="2026-10-08">2026-10-08</time></span>
+       <span>🏢 已核实团队</span><span class="tag">Agentic</span><span class="tag">世界模型</span>
+       <a href="https://arxiv.org/abs/论文编号">arXiv:论文编号</a><span>HF 👍 本期点赞数</span>
+       标题行示例：<div class="paper-title-row"><div class="paper-title">论文标题</div>
+       <a class="reading-link" href="对应精读地址">阅读完整精读 →</a></div>。
+       版心对齐主站 1120px。report-meta 用于 build_index.py 生成目录。 -->
+  <script type="application/json" id="report-meta">{
+  "title": "大模型周报 · 2026-12-07",
+  "date": "2026-12-07",
+  "week": "2026-11-30 ~ 2026-12-06 · 第49周",
+  "summary": "共收录 50 篇大模型相关论文，重点精读 8 篇，覆盖 5 个研究方向（含 VLA/VLM 与 Infra）。",
+  "stats": [
+    {
+      "label": "收录论文",
+      "value": "50"
+    },
+    {
+      "label": "重点精读",
+      "value": "8"
+    },
+    {
+      "label": "覆盖方向",
+      "value": "5"
+    }
+  ]
+}</script>
+  <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --accent: #ea4335;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #202124;
+            --text-secondary: #5f6368;
+            --border: #dadce0;
+            --highlight-bg: #fef3e8;
+            --highlight-border: #f9ab00;
+            --important-bg: #fce8e8;
+            --important-border: #ea4335;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .container { width: min(1120px, calc(100% - 64px)); max-width: none; margin: 0 auto; padding: 40px 0; }
+        .report-header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(26,115,232,0.2);
+        }
+        .report-header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 12px; }
+        .report-header .meta { font-size: 1.1rem; opacity: 0.9; }
+        .report-header .subtitle { font-size: 0.95rem; opacity: 0.8; margin-top: 8px; }
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .stat-item { text-align: center; }
+        .stat-item .number { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .stat-item .label { font-size: 0.85rem; color: var(--text-secondary); }
+        .nav {
+            position: sticky;
+            top: 0;
+            background: rgba(248,249,250,0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.2s;
+            background: white;
+            border: 1px solid var(--border);
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        .section {
+            margin-bottom: 50px;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-count {
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            padding: 2px 10px;
+            border-radius: 12px;
+        }
+        .paper-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .paper-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        .paper-card.important {
+            border-left-color: var(--important-border);
+            background: linear-gradient(to right, var(--important-bg), var(--card-bg));
+        }
+        .paper-header { margin-bottom: 16px; }
+        .paper-title-row { display: flex; align-items: flex-start; gap: 16px; }
+        .paper-title-row .paper-title { min-width: 0; }
+        .paper-title-row .reading-link { flex: 0 0 auto; white-space: nowrap; margin-top: 2px; }
+        .paper-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.4;
+            flex: 1;
+        }
+        .paper-card.important .paper-title {
+            color: var(--important-border);
+        }
+        .paper-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin-top: 10px;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        .paper-meta > * { max-width: 100%; }
+        .paper-meta span { display: inline-flex; align-items: center; gap: 4px; }
+        .paper-meta a { color: inherit; text-decoration: none; }
+        .paper-meta a:hover { color: var(--primary); text-decoration: underline; }
+        .paper-meta .tag, .reading-link {
+            background: #e8f0fe;
+            color: var(--primary);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .reading-link { display: inline-block; font-weight: 600; text-decoration: none; }
+        .reading-link:hover { background: #d2e3fc; text-decoration: underline; }
+        @media (max-width: 600px) { .paper-title-row { gap: 10px; } }
+        .field, .field-group {
+            margin-bottom: 14px;
+        }
+        .field-label {
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .field-content {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+        }
+        .important-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--important-border);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+        .summary-box {
+            background: var(--highlight-bg);
+            border: 1px solid var(--highlight-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+        .summary-box h3 {
+            color: #b06000;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .summary-box ul {
+            margin-left: 20px;
+            color: var(--text-secondary);
+        }
+        .summary-box li {
+            margin-bottom: 6px;
+        }
+        @media (max-width: 768px) {
+            .report-header h1 { font-size: 1.6rem; }
+            .stats-bar { gap: 20px; }
+        }
+
+        .nav-links li { list-style: none; }
+        .nav-links a { display: inline-block; }
+        .section, .paper-card { scroll-margin-top: 88px; }
+        .section-title { flex-wrap: wrap; }
+        .paper-title a { color: inherit; text-decoration: none; }
+        .paper-title a:hover { color: var(--primary); text-decoration: underline; }
+        .empty { color: var(--text-secondary); font-style: italic; }
+        .section-desc { color: var(--text-secondary); font-size: 0.9rem; margin: -8px 0 20px; }
+        .paper-card { overflow-wrap: anywhere; }
+        /* Keep the current three statistic cards and their number/label classes. */
+        .stats-bar { gap: 32px; padding: 0; margin: 0 0 32px; background: transparent; box-shadow: none; }
+        .stat-item { background: var(--card-bg); padding: 16px 28px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); min-width: 120px; }
+        .stat-number { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 0.85rem; color: var(--text-secondary); }
+        @media (max-width: 600px) {
+            .container { width: calc(100% - 36px); padding: 28px 0; }
+            .report-header { padding: 34px 18px; }
+            .nav-links { gap: 8px; }
+            .nav-links a { padding: 5px 11px; font-size: 0.8rem; }
+            .paper-card { padding: 20px; }
+            .field-content { padding-left: 14px; }
+            .summary-box { padding: 20px; }
+            .section, .paper-card { scroll-margin-top: 136px; }
+        }
+</style>
+  <link rel="stylesheet" href="../assets/site-header.css">
+  <link rel="stylesheet" href="../assets/report-navigation.css">
+  <script src="../assets/report-navigation.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../" aria-label="知行手记首页">
+        <span class="brand-mark" aria-hidden="true">知</span>
+        <span><span class="brand-name">知行手记</span><span class="brand-subtitle">Yuan’s Notes</span></span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="../">首页</a>
+        <a href="../llm_reports/" aria-current="page">大模型周报</a>
+        <a href="../notes/">学习笔记</a>
+        <a href="../summaries/">文档总结</a>
+        <a href="../practice/">实践记录</a>
+        <a href="../life/">生活</a>
+      </nav>
+    </div>
+  </header>
+<main class="container" id="main">
+  <header class="report-header">
+    <h1>大模型周报</h1>
+    <div class="meta">2026-12-07｜上周 (2026-11-30 ~ 2026-12-06)</div>
+    <div class="subtitle">Agentic · VLA/VLM · 生成式检索 · 预训练 · 后训练 · 强化学习 · 架构创新 · Infra</div>
+  </header>
+  <div class="stats-bar"><div class="stat-item"><div class="stat-number">50</div><div class="stat-label">收录论文</div></div><div class="stat-item"><div class="stat-number">8</div><div class="stat-label">重点精读</div></div><div class="stat-item"><div class="stat-number">5</div><div class="stat-label">覆盖方向</div></div></div>
+  <section class="summary-box" aria-labelledby="weekly-trends">
+    <h3 id="weekly-trends">📌 本周核心趋势</h3>
+    <ul><li><strong>Agentic（14 篇）：harness 哲学与安全护栏并行</strong>——Freehand 用 Bitter Lesson 证明“最少决策的通用 harness”在 11 个设置全面超越官方脚手架（平均 +5.1 分、成本 -49%）；PrismGuard、AgentDoG2 构筑运行时与长程任务安全防线；自我改进成为主线（EnvOpt 环境闭环、VideoRSI 程序级验证、MemRSI 策略-harness 共演化、USDCraft v2 失败修复沉淀）。</li>
+<li><strong>VLA/VLM（26 篇）占半壁江山：世界模型密集爆发</strong>——EponaX 完成 240km 真实路测（NAVSIM v1 92.5 PDMS）、PAN 2 概念+感知双推理（6D-PI 84.5%）、Paintress 与 CohereWorld 攻长程外观一致性；具身评测走向开放世界与故障注入（EmbodiVerse 143 种本体、PuzzleMixEscape 揭示 knowing-doing 鸿沟）；Neso 证明纯 RL 可将机器人操作成功率从 0.2% 提至 70.6%。</li>
+<li><strong>基础架构创新（5 篇）聚焦参数复用与记忆</strong>——Recurloop 纵横两维循环以 2.39 倍 FLOP 效率刷新参数复用上限；LoopTitan 严格归因给 looped MoE 降温（参数复访本身几乎无收益）；MeT 开辟“记忆容量”独立缩放维度（SSv2 Top-1 +26.91）。</li>
+<li><strong>强化学习（3 篇）与后训练（2 篇）少而精</strong>——DiffusionPOND 以分布匹配把在线 RL 推广到图像/视频/音视频/AR 四类少步生成范式（验证至 33B）；Maco-RL 确立混合任务 RL 的算力效率优势（27B 总分 43.6→60.1）；EvalOpt 让评估器从人类反馈中进化（超 GEPA 5.5 点）。</li>
+<li><strong>生成式检索、预训练、Infra 本周暂无新论文</strong>——世界模型与具身智能吸走了本周绝大部分注意力；Infra 方向的训练/推理系统工作出现空窗，值得后续几周持续关注。</li></ul>
+  </section>
+  <nav class="nav" aria-label="论文分类导航">
+    <ul class="nav-links"><li><a href="#Agentic">🤖 Agentic</a></li>
+<li><a href="#VLA-VLM">👁️ VLA / VLM</a></li>
+<li><a href="#生成式检索---Generative-Retrieval">🔍 生成式检索 / Generative Retrieval</a></li>
+<li><a href="#预训练---Pre-training">📊 预训练 / Pre-training</a></li>
+<li><a href="#后训练---Post-training">🎓 后训练 / Post-training</a></li>
+<li><a href="#强化学习---RL">🎯 强化学习 / RL</a></li>
+<li><a href="#基础架构创新---Infrastructure-Innovation">⚙️ 基础架构创新 / Infrastructure Innovation</a></li>
+<li><a href="#Infra">🖥️ Infra / 训练与推理系统</a></li></ul>
+  </nav>
+<section class="section" id="Agentic">
+<h2 class="section-title">🤖 Agentic<span class="section-count">14 篇</span></h2>
+
+<div class="paper-card important">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.02442" target="_blank">Freehand: The Bitter Lesson Comes to Agent Harnesses</a></div>
+    <div class="paper-meta">
+<span class="important-badge">🔴 重点精读</span>
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">Agent Harness</span>
+<span class="tag">Bitter Lesson</span>
+<span class="tag">通用智能体</span>
+<a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">arXiv:2612.02442</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 185</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">将 Bitter Lesson 引入 agent harness 设计：主张 harness 应最少化预设决策——只给模型 shell、自有 memory 和 meter（计量器），其余全部交给模型决定。指出主流 harness 的 prompt 处方、工具套件与超时、阈值压缩等都是在见到任务前就固化的决策：对弱模型是拐杖，对前沿模型则是牢笼。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">在 5 个领域、3 个前沿模型家族上，Freehand 同时做到更好、更便宜、更快：全部 11 个设置中超过各模型的官方 harness（Codex、Claude Code、Gemini CLI），平均高 5.1 分且成本降低 49%；受控并排重跑中其他 harness 耗时多 17-62%。模型越弱官方 harness 越有优势，模型越强则“决定越少”的 harness 越优。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">跨 5 领域 × 3 模型家族 × 11 设置的系统对比；含与 OpenCode、Pi、DeepSeek Harness 及仍固定流程/超时的 bash-only harness 的消融；成本与延迟同时测量；代码开源（github.com/microsoft/FreeHand）。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">结论依赖前沿模型能力水平，对中低端模型不成立（作者自己承认）；5 个领域覆盖仍有限，“少决策”原则在安全合规要求高的场景可能需要额外护栏；harness 极简后失败归因与责任界定更困难。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">对所有搭建 agent harness/脚手架的团队是重要设计哲学参考：随模型变强应持续“删减”harness 而非叠加规则；尤其适合 coding agent、通用任务 agent 团队重新评估自家脚手架中哪些预设真正必要。落地难度低（开源可直接用）。🔴 推荐理由：Bitter Lesson 在 agent 时代的系统性验证，可能改变团队 harness 设计取向。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.41434" target="_blank">AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-30">2026-11-30</time></span>
+<span class="tag">智能体安全</span>
+<span class="tag">长程任务</span>
+<span class="tag">对齐</span>
+<a href="https://arxiv.org/abs/2611.41434" target="_blank" rel="noopener">arXiv:2611.41434</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 114</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">面向长程 agent 任务的新兴风险提出“刻画-评估-缓解”一体化框架：更新 agentic 安全分类法以覆盖长程执行场景（ATBench-Pro）；构建 ManipulationArena 并提出 goal manipulation 攻击方法（长程任务中高频出现）；训练 AgentDoG2/Jev/Step 系列（0.8B-9B）做轨迹级与步骤级安全评估；并探索以 AgentDoG 为核心的 safe agentic RSI 自动对齐。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">AgentDoG2 系列在多样复杂的长程 agentic 场景达到 SOTA，安全评估性能超过 GPT-6.1-Sol 等闭源模型，相比 AgentDoG1.5 提速近 100 倍；goal manipulation 攻击隐蔽且高发。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">更新后的 ATBench-Pro 与 ManipulationArena 系统评测；与闭源前沿模型对比；0.8B/2B/4B/8B/9B 多尺寸全覆盖；模型与数据集全部开源。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">分类法与攻击方法主要针对长程工具调用场景，对纯对话等 agent 形态覆盖不足；自动对齐仅为初步探索；小模型评估器在分布外攻击上的泛化性待验证。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做 agent 上线前安全评估、红队测试的团队可直接采用其分类法与评估模型；小尺寸评估器适合作为线上实时护栏。落地难度低-中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.38800" target="_blank">AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-28">2026-11-28</time></span>
+<span class="tag">游戏生成</span>
+<span class="tag">人类评估</span>
+<span class="tag">基准</span>
+<a href="https://arxiv.org/abs/2611.38800" target="_blank" rel="noopener">arXiv:2611.38800</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 112</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">人类 grounded 的 3A 游戏生成基准：1,001 个游戏覆盖 15 主类 42 副类；play-before-judge 协议将同步 gameplay 录像与操作输入配对人类评分，以 Reference Attainment（RA，相对参考游戏的质量百分比）度量；设计 Efficient Elimination Evaluation（EEE）机制降低成本；并训练 Game Reviewer Agent（GRA）逼近人类评审。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">GPT-6 Astra 在 OpenCode 三个难度档 RA 均最高，Easy/Medium 上超过 Opus 5.5（尽管 Auto checklist 分数更低）——自动指标与人类体验可能背离；多轮改进中玩家反馈优于由 Auto 报告驱动的 RSI 自我改进；GRA-35B 评人类 replay 的 DEV/TEST MAE 为 6.92/7.45。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">认证标注者 11,794 条合格评估、979 个可玩版本、8 模型 × 5 harness；EEE 机制 + 15 任务挑战赛；GRA 与冻结基线对照。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">人类评估成本高、标注规模有限；RA 依赖参考游戏选择；深度玩法（大型开放世界）仍难覆盖；GRA 自玩自评时误差上升。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做游戏生成、代码生成评估的团队可借鉴 play-before-judge 与“自动指标 vs 人类体验背离”的教训；玩家反馈优于 RSI 的结论对 self-improvement 循环设计有参考价值。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.41901" target="_blank">EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-30">2026-11-30</time></span>
+<span class="tag">环境优化</span>
+<span class="tag">自我改进</span>
+<span class="tag">数据闭环</span>
+<a href="https://arxiv.org/abs/2611.41901" target="_blank" rel="noopener">arXiv:2611.41901</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 99</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">数据中心化 RSI 框架：将 agent 训练环境的演化围绕“可追溯训练目标”组织——traceable behavioral map 暴露重复行为模式、迭代式环境构建将训练目标忠实实现为可执行环境、target-conditioned context refinement 促进跨迭代反馈利用，把环境生成从孤立尝试变成闭环数据改进流程。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">在 τ²-Bench、BFCL-v4、AppWorld 上显著提升目标模型性能，而 vanilla agent 基线无一致改进趋势；分析发现即使强 agent 也常丢失“行为→训练意图→可执行环境→学习结果”的连接（行为理解不全、环境实现不忠实、反馈利用低效）。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">三个工具调用基准的对照实验；对三类失败模式的归因分析支撑设计动机。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">依赖可执行环境与可验证奖励，非所有任务可构造；闭环流程的工程复杂度与成本披露不足；目标模型更换后行为图谱需重建。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做 agent 后训练数据闭环、环境合成的团队高度相关；“可追溯训练目标”的组织方式可直接借鉴。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.38132" target="_blank">Skill-Venus: Towards Agent-Oriented Skill Search</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-27">2026-11-27</time></span>
+<span class="tag">技能检索</span>
+<span class="tag">工具学习</span>
+<span class="tag">对比学习</span>
+<a href="https://arxiv.org/abs/2611.38132" target="_blank" rel="noopener">arXiv:2611.38132</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 94</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">提出 agent 导向的 skill search 范式：agent 在执行中通过 skill-search meta-skill 自主构造当前步骤的查询、检视候选技能、加载合适技能并随新需求反复搜索；配套 skill-grounded 合成管线产出近 10 万可执行任务与轨迹，以技能相关性/采纳/效用监督 + masked contrastive objective 训练检索器。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">跨三个 agent 模型，Skill-Venus 将端到端任务平均分提升 6.3%，同时技能搜索调用次数减少 26.4%；离线 skill search 基准上超过对应基座模型。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">构建离线检索与端到端执行两类互补基准；10 万合成任务轨迹训练 + 三 agent 模型迁移验证。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">技能库质量决定上限，对低质/重复技能库的鲁棒性未测；meta-skill 依赖基座模型的元认知能力；合成任务与真实任务分布有差距。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">拥有大量内部技能/工具库的团队（RPA、企业 agent 平台）可采用“按需技能获取”范式抑制上下文膨胀。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.02084" target="_blank">Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">全双工交互</span>
+<span class="tag">任务委派</span>
+<span class="tag">Omni模型</span>
+<a href="https://arxiv.org/abs/2612.02084" target="_blank" rel="noopener">arXiv:2612.02084</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 60</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">交互 omni 模型：全双工实时对话 + agentic 任务委派异步后台执行——前端实时交互、后端执行长任务、结果回流对话；训练上用角色扮演多智能体系统从真实场景（旅行规划、科学计算）生成交互数据；提出适配“音频密、视频疏”的非对称音视频监督目标。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">FD-Bench V1.5 总分 80.73、轮转延迟 1.29s 达 SOTA；流式视频理解领先开源视频模型；Daily Delegation 上委派 F1 SOTA、语音延迟 1.02s。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">全双工音频、流式视频理解、agentic 委派三类评测；与开源/闭源模型对比。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">委派后端的任务类型与失败恢复机制披露有限；角色扮演合成数据与真实用户分布有差距；全双工下的打断/抢话处理细节未充分展开。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做语音助手、陪伴/车载交互、实时数字人的团队可参考“前台交互 + 后台委派”架构与数据合成方法。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.01413" target="_blank">3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">游戏开发</span>
+<span class="tag">全周期</span>
+<span class="tag">基准</span>
+<a href="https://arxiv.org/abs/2612.01413" target="_blank" rel="noopener">arXiv:2612.01413</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 59</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">首个覆盖游戏生产全周期的基准：将游戏制作分解为白盒构建、独立资产生成、试玩与改进三阶段，既做阶段级诊断又以最终集成游戏为终极评估目标；多复杂游戏案例覆盖多资产类型与改进测试。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">当前系统远不能可靠产出完整游戏：参考一致性普遍薄弱，白盒质量跨模型差异大；高质量独立资产不保证能集成进可玩游戏。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">LLM agent 与 SOTA 生成模型在三阶段分别评测；阶段级 + 端到端双层评估设计。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">游戏案例数量与类型有限；试玩评估部分依赖主观判断；未覆盖 PCG-heavy 游戏类型。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">游戏研发团队评估 AI 管线瓶颈、设定阶段目标时可参考其阶段拆解；与 AAAWorld 互补（一个偏生产管线、一个偏玩家体验）。落地难度低（基准可直接用）。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.38151" target="_blank">VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-27">2026-11-27</time></span>
+<span class="tag">代码生成视频</span>
+<span class="tag">可验证自我改进</span>
+<span class="tag">LLM导演</span>
+<a href="https://arxiv.org/abs/2611.38151" target="_blank" rel="noopener">arXiv:2611.38151</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 58</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">指出 code-to-video 中 LLM 导演写的 3D 场景程序耦合几何/物理/运动/相机，程序级 4D 错误会不可逆传入视频、却对 2D 帧上的 VLM 评委不可见；因此在程序级验证——执行程序并维护对象与相机的统一 4D 状态，在其上检查全部时空约束；以非补偿过滤器驱动 rejection-sampling 微调（更新权重）与 verifier-gated harness 演化（精炼工作流）的双层自我改进。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">所得 Qwen3.8-27B 导演在场景同等丰富度下生成显著更好的视频，逼近 GPT-6.1 等前沿闭源模型。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">程序级 4D 状态验证器 + 两级自我改进的对照实验；与前沿闭源模型对比；项目页公开。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">依赖可执行 3D 场景程序表示，对非代码驱动视频生成不适用；4D 状态检查覆盖的约束类型有限；27B 结论向其他规模外推未验证。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做 agentic 视频生成、世界模型数据合成的团队可借鉴“程序级可验证性”思路——验证应在与错误产生一致的抽象层级进行。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.02356" target="_blank">Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">医疗智能体</span>
+<span class="tag">组件生态</span>
+<span class="tag">自动组装</span>
+<a href="https://arxiv.org/abs/2612.02356" target="_blank" rel="noopener">arXiv:2612.02356</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 54</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">将医疗 agent 构建标准化：组件生态统一 10,000+ 医疗组件（开源领域资源 + 从已发表研究提取的运行时控制），审计可运行性与安全性并以关系图链接依赖/兼容/替代；harness composer 按任务查图组装候选 agent，独立评估器评审试运行并指导修订，验证后配置回流生态复用。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">组装 agent 在 ViroBench 全部五个病毒分类阶元超过 74 个核苷酸基础模型的逐阶元最优（85.8% vs 76.0% Macro-F1）；复现 AI-based PD-L1 全切片评分，与病理学家评分 ICC 达 0.930。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">五个案例研究（癌症靶点优先级、临床试验分析、病毒基因组学、临床诊断、数字病理）；与基础模型逐一对照。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">组件生态依赖社区持续运营；医疗合规与责任边界未讨论；案例数量有限，“通用医疗 AI”目标尚远。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">医疗 AI 团队可直接接入组件生态；其“组件标准化 + 自动组装 + 独立验证”范式也适用于其他垂直领域 agent 平台。落地难度中-高（医疗合规）。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.37375" target="_blank">LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-27">2026-11-27</time></span>
+<span class="tag">决策模型</span>
+<span class="tag">System-1</span>
+<span class="tag">校准</span>
+<a href="https://arxiv.org/abs/2611.37375" target="_blank" rel="noopener">arXiv:2611.37375</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 53</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">开放词表多模态 System-1 决策模型家族（4B/27B）：单次前向对可变数量自然语言选项（动作或答案）输出概率分布；每个选项独立分支共享多模态状态与查询，permutation-equivariant 注意力头联合比较选项保证顺序不变性；后训练先 SFT（硬/软标签）建立决策格式，再 RL 做校准决策（无偏梯度估计 + 并行选项采样）。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">27B 在 GameWorld 达 41.33% progress、EmbodiedBench-Habitat 达 48.67% 成功率，分别超最强基线 5.3 与 1.3 点；兼具亚秒级延迟、更优校准、顺序不变与选项集可扩展性。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">两个尺寸模型在具身基准上的对比；延迟/校准/顺序不变性/选项集扩展的专项分析。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">决策质量受限于选项集合构造（开放词表但仍需枚举）；System-1 快速决策在深度推理任务上天然受限；RL 校准在分布外场景的保持性未测。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做具身 agent 快速决策层、游戏 AI、实时交互系统的团队可采用“选项打分 + 校准”设计替代自由生成。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.03411" target="_blank">USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-02">2026-12-02</time></span>
+<span class="tag">仿真资产</span>
+<span class="tag">自我改进</span>
+<span class="tag">程序化建模</span>
+<a href="https://arxiv.org/abs/2612.03411" target="_blank" rel="noopener">arXiv:2612.03411</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 47</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">将日常物体生成形式化为 coding agent 的自我改进物理类型化程序建模：agent 编写可执行部件程序，每个部件类型化为刚体/杆/壳/体并以耦合连接；自我改进循环把每个仿真失败的修复沉淀在 harness 系统（按材料与几何设定求解参数的稳定性规则、免仿真静态校验、开发资产上的动作库在仿真校验），让后续所有物体受益；构建 DailyAct 基准测试生成资产在日常动作下的稳定性与功能。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">生成物体比既往生成器更稳定、更具功能性；仿真中用其可变形物体训练的策略成功迁移到真实机器人；自我改进循环的改进可泛化到未见物体（含可变形物体与液体）。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">与既往生成器对比 + 真实机器人迁移实验 + 自改进泛化测试；DailyAct 基准。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">物理类型化表示对复杂机构（多自由度关节物体）覆盖有限；自我改进循环依赖仿真反馈质量；真实迁移实验规模较小。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">机器人仿真资产生产线、具身数据合成团队可直接采用；“失败修复沉淀为系统规则”的机制对其他生成管线也有借鉴意义。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.02018" target="_blank">PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">视频生成</span>
+<span class="tag">3D预可视化</span>
+<span class="tag">基准</span>
+<a href="https://arxiv.org/abs/2612.02018" target="_blank" rel="noopener">arXiv:2612.02018</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 44</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">针对 agentic 3D 预可视化（code agent 构建 Blender 场景、渲染代理动画指导下游 omni-reference 视频模型）提出解耦基准：三级代理粒度（L1 空间块、L2 关节动作、L3 精细部件几何）、205 个任务覆盖文本/图像/视频输入；证据 grounded 评估协议从上游代理正确性追踪到下游条件保真、感知真实感与端到端任务完成。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">对 8 个前沿 code agent 与 6 个 SOTA omni-reference 视频模型的实验揭示了上游 3D 构建、跨模态 prompt 与下游参考条件化在各级代理粒度上的相互作用，给出可控 agentic 视频生成的设计原则。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">多组件受控拆解 + 分级评估协议 + 14 个模型的系统实验。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">限于 Blender 生态与特定代理表示；评估协议部分指标依赖模型评判；任务规模中等。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">影视预演、可控视频生成管线团队可用其定位瓶颈在 code agent 还是视频模型；分级代理思路可用于自家管线设计。落地难度低-中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.06137" target="_blank">Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-03">2026-12-03</time></span>
+<span class="tag">运行时防护</span>
+<span class="tag">智能体安全</span>
+<span class="tag">风险信号</span>
+<a href="https://arxiv.org/abs/2612.06137" target="_blank" rel="noopener">arXiv:2612.06137</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 39</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">运行时防护框架 PrismGuard 将“上下文处理”与“判定生成”解耦：State Tracker 把已确认历史增量压缩为两个无判定隔离字段（Task Intent 与 Execution Environment），待执行工具参数保持字面；question-conditioned Signal Guard 单次前向并行对所有合法答案选项打分（零解码 token）；确定性规则组合信号，运营方可不重训即调节拦截严格度或为未见领域追加问题。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">四个离线动作安全基准最高 91.02% F1，多步 STAC 攻击超基线最多 10.60 F1；生成式状态压缩在每个基准将 FPR 最多降 22.95 点；冻结 Guard 闭环部署将 Qwen3.6 攻击成功率 AgentDojo 36.58%→8.26%、AgentDyn 36.36%→15.19%，保留 89.41% 良性效用，Guard 平均等待 138.7ms（快 5.2-115 倍）；PrivacyLens 追加 3 个问题即达 75.13% F1 @ 10.73% FPR。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">离线四基准 + 未见隐私风险（PrivacyLens）+ 闭环部署（AgentDojo/AgentDyn）多层验证；延迟与 FPR 同时报告。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">结构化状态字段覆盖依赖设计者先验；确定性规则本身可能引入误判；对高度自适应攻击者的鲁棒性未充分测试。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">所有上线 tool-using agent 的团队都应参考其“信号而非判定”与“状态压缩防上下文膨胀”设计；小模型 + 规则组合适合生产环境护栏。落地难度低-中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.36706" target="_blank">MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-26">2026-11-26</time></span>
+<span class="tag">记忆智能体</span>
+<span class="tag">RSI</span>
+<span class="tag">GRPO</span>
+<a href="https://arxiv.org/abs/2611.36706" target="_blank" rel="noopener">arXiv:2611.36706</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 38</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">针对记忆策略学习中 harness 固定导致改进受限的问题，提出递归策略-harness 共演化：多模态 Memory Environment（结构化 Memory Bank、可验证操作、源证据、结果反馈）→ SFT + State-Conditioned GRPO 初始化记忆管理器 → manager 自我诊断失败、修订 harness，仅当进一步学习提升记忆效用时保留修订。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">三个多模态长期对话记忆基准上平均分比最强受控基线高 8.6 点；仅在 Mem-Gallery 训练的策略在全部 7 个未见评估设置无适配提升（最多 11.3 点）；4B/9B/27B 管理器及 GPT/Claude 等答案模型均受益。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">三基准 + 七未见设置泛化测试 + 多尺寸管理器与多答案模型交叉验证。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">自我诊断与 harness 修订质量依赖 manager 能力；记忆效用奖励设计可能存在代理目标问题；长期真实用户数据验证缺失。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做个性化 agent、长期记忆系统的团队可参考策略-harness 共演化框架；SC-GRPO 与失败诊断机制可独立借鉴。落地难度中。</div></div>
+</div>
+</div>
+</section>
+<section class="section" id="VLA-VLM">
+<h2 class="section-title">👁️ VLA / VLM<span class="section-count">26 篇</span></h2>
+
+<div class="paper-card important">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.41659" target="_blank">Time to Ground: Can GUI Grounding Match Human Efficiency?</a></div>
+    <div class="paper-meta">
+<span class="important-badge">🔴 重点精读</span>
+<span title="论文首次发布日期">📅 <time datetime="2026-11-30">2026-11-30</time></span>
+<span class="tag">VLM</span>
+<span class="tag">GUI Grounding</span>
+<span class="tag">效率基准</span>
+<span class="tag">人机对比</span>
+<a href="https://arxiv.org/abs/2611.41659" target="_blank" rel="noopener">arXiv:2611.41659</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 275</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">迄今最全面的 GUI grounding 效率基准 ScreenSpot-Efficiency（SS-E）：9,160 个来自真实录屏的任务、36 种场景类型、跨多设备，覆盖常规快速定位与时敏 grounding；为 SS-E 及 4 个有影响力基准的每个任务标注人类专家完成时间；提出 H-GATE 指标，以逐任务人类参照联合评估准确率与延迟。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">SOTA agent 在简单任务上接近人类专家效率，但在小目标、复杂界面、严格响应时间要求的任务上全面落后；延长推理与缩放裁剪普遍降低效率；适度降低视觉 token 预算可提升部分模型效率，激进降低则严重损害准确率；最高效模型因硬件而异，MoE 模型展现强效率潜力。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">5 基准 × 7 GPU × 14 模型家族 × 38 模型 × 87 推理配置的大规模评测；逐任务人类时间标注作为参照。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">以 grounding 单步效率为核心，未覆盖完整多步任务链端到端时延；人类参照来自专家标注者，普通用户基线可能不同；设备/分辨率组合仍有限。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做 GUI agent、RPA、端侧自动化的团队必须用 H-GATE 类指标重新审视“准确率优先”的评测习惯；对端侧部署（视觉 token 预算、MoE 选型）有直接指导意义。落地难度低（基准可直接用）。🔴 推荐理由：把“效率”确立为与准确率并列的一等指标，本周热度最高，GUI agent 实用化的关键参照。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.00725" target="_blank">PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">具身智能</span>
+<span class="tag">3D密室逃脱</span>
+<span class="tag">记忆架构</span>
+<a href="https://arxiv.org/abs/2612.00725" target="_blank" rel="noopener">arXiv:2612.00725</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 238</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">交互式 3D 密室逃脱基准：94 关跨 6 核心能力、4 难度层级（交叉探索范围与谜题复杂度），可区分 agent 失败在“找不到证据、推理证据还是执行多阶段依赖”；提出 CoordMem——将记忆整理与动作选择解耦的证据 grounded 记忆架构，选择性浮现任务相关上下文。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">揭示显著 knowing-doing 鸿沟：线索局部化时逃脱率可达 81.8%，复杂谜题与大量探索叠加时崩塌至 9.1%，而人类玩家全部通关；轨迹诊断显示模型通常能找到关键线索并有目的行动，但难以从视觉上感知失败的物理动作、难以维持多阶段计划；CoordMem 选择性浮现上下文提升逃脱率 +4.2%，全量记忆灌入则零增益。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">6 个前沿 MLLM 横评 + 人类玩家对照 + 轨迹级诊断 + CoordMem 消融（选择性 vs 全量）。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">密室逃脱域与开放世界任务有差距；94 关规模中等；CoordMem 增益幅度相对温和；未涉及真实机器人迁移。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">具身 agent 与长程任务研究团队可借鉴能力解耦式基准设计与“记忆整理≠记忆堆叠”的结论；对游戏 AI 测试也有直接价值。落地难度低-中。</div></div>
+</div>
+</div>
+<div class="paper-card important">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.04362" target="_blank">EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments</a></div>
+    <div class="paper-meta">
+<span class="important-badge">🔴 重点精读</span>
+<span title="论文首次发布日期">📅 <time datetime="2026-12-02">2026-12-02</time></span>
+<span class="tag">具身智能</span>
+<span class="tag">开放世界</span>
+<span class="tag">故障适应</span>
+<a href="https://arxiv.org/abs/2612.04362" target="_blank" rel="noopener">arXiv:2612.04362</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 217</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">首个聚焦开放世界具身与任务场景的大规模基准：1,000 任务跨 143 种具身形态，源自真实场景并经完整 real-to-sim 管线构建；超越理想工况，纳入实际部署扰动——评估对缺失配置信息、传感器故障、执行器故障的适应能力。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">前沿基础模型在跨形态操作与移动中展现初现的具身感知（embodiment awareness）与在线辨识能力，但将理解转化为可靠、安全的动作仍然困难——精确接触控制与连续动态稳定是突出短板。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">1,000 任务 × 143 形态规模化实验；理想/扰动双工况对照；基准开源。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">real-to-sim 管线不可避免地引入 sim-to-real gap；故障类型基于预设集合，真实长尾故障更多；评估侧重单任务，长程任务链未覆盖。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">具身智能团队评估模型“具身泛化”的必用基准；故障适应维度对做机器人部署的团队尤其有参考价值。落地难度低（开源）。🔴 推荐理由：具身评测从“单一本体理想工况”走向“开放世界 + 故障注入”的标志性工作，作者阵容涵盖具身领域多位领军人物。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.02428" target="_blank">Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">视频生成</span>
+<span class="tag">立场论文</span>
+<span class="tag">生成式渲染</span>
+<a href="https://arxiv.org/abs/2612.02428" target="_blank" rel="noopener">arXiv:2612.02428</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 124</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">立场性综述：提出“生成式渲染器”概念——视频内容及其展开方式越来越在上游被指定（详细 prompt、参考图/片段、来自艺术家/程序/游戏引擎/模拟器的空间代理），视频模型只负责保留指定内容并补全剩余视觉细节；将外部输入组织为规范阶梯（tier 0 文本 → tier 1 主体参考 → tier 2 多模态组合 → tier 3 外部构建结构，含 3a 固定片段与 3b 演化状态流）。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">视频生成正从开放式内容发明转向忠实的条件渲染；转变由物理、记忆、迭代成本驱动；2026 年系统区别于 2023 管线的关键在于持久程序化状态、商业模型原生 clay 参考与实时流式；并讨论了该分工在何种条件下会重新折叠回端到端生成。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">综合 340+ 工作、跨 tier 1-3 对比 72 个代表性系统；从接口、代理解释、训练、流式、依从性评估多角度论证。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">立场论文性质，结论依赖作者梳理视角；“规范阶梯”分层在边界案例上可能模糊；闭源系统细节依赖公开资料。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">视频生成、世界模型、影视工具链团队的框架性参考——帮助判断自家产品应处于阶梯哪一层、哪些能力该留给上游。落地难度低（概念框架）。</div></div>
+</div>
+</div>
+<div class="paper-card important">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.35081" target="_blank">EponaX: Recipes for Training and Deploying World-Action Models in the Real World</a></div>
+    <div class="paper-meta">
+<span class="important-badge">🔴 重点精读</span>
+<span title="论文首次发布日期">📅 <time datetime="2026-11-25">2026-11-25</time></span>
+<span class="tag">VLA</span>
+<span class="tag">自动驾驶</span>
+<span class="tag">世界动作模型</span>
+<span class="tag">车端部署</span>
+<a href="https://arxiv.org/abs/2611.35081" target="_blank" rel="noopener">arXiv:2611.35081</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 118</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">面向真实车辆部署的 world-action 模型训练与部署配方：保留细粒度视觉证据、将标定环视观测压缩为紧凑多视图表示、与语义对齐的结构化导航联合建模；训练时预测未来外观/几何/语义促使共享骨干编码长时程场景动态，部署时只保留轨迹通路；动作生成上紧凑轨迹 latent 与完整骨干层级耦合，TrajLoop 随轨迹假设演化更新块级局部条件。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">约 35K 小时真实驾驶数据训练：NAVSIM v1 GRPO 前 91.9 / 后 92.5 PDMS；NAVSIM v2 navtest GRPO 后 91.8 EPDMS、navhard 综合 48.3；车端 10Hz 持续规划，四条城市路线约 240km，平均每 100km 3-5 次安全相关接管。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">NAVSIM v1/v2 双基准 + GRPO 前后对照 + 真实车端 240km 路测（10Hz、接管率披露）。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">接管率 3-5 次/100km 距量产仍有差距；navhard 48.3 EPDMS 显示困难场景仍吃力；35K 小时数据与路线覆盖限制泛化结论；GRPO 增益幅度（+0.6）相对温和。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">自动驾驶团队做世界模型 + 规划一体化、车端算力约束下模型设计时直接可参考；训练-部署不对称设计（训练全通路、部署仅轨迹）是实用范式。落地难度高（需真实车队验证）。🔴 推荐理由：少见的“基准 SOTA + 真实路测”双验证世界动作模型，配方细节完整。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.03216" target="_blank">Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-02">2026-12-02</time></span>
+<span class="tag">VLM</span>
+<span class="tag">统一多模态</span>
+<span class="tag">像素空间生成</span>
+<a href="https://arxiv.org/abs/2612.03216" target="_blank" rel="noopener">arXiv:2612.03216</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 110</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">端到端统一多模态模型：直接保留预训练 VLM 的原生视觉编码器与语言骨干，让理解、生成、编辑共享全部多模态计算（不依赖独立扩散骨干或辅助 VAE）；为直接 RGB 预测引入 Dimension Bottleneck 门控细节残差通路与三个 Transformer 块的像素预测头；渐进式训练（预训练加入 Masked Image Reconstruction、持续共训指令编辑）缓解任务冲突并解锁多轮编辑零样本泛化。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">在同规模 UMM 中取得 SOTA 生成性能，同时几乎完整保留 VLM 的理解能力。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">生成与理解双侧基准评测；渐进训练各阶段消融。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">“同规模”比较范围有限，与专用扩散大模型的绝对质量差距未明；像素空间预测的分辨率扩展性待验证；多轮编辑零样本能力仅在指令编辑任务展示。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做多模态统一模型、希望复用现有 VLM 资产（而非另起扩散骨干）的团队重点参考；Dimension Bottleneck 设计可独立借鉴。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.05086" target="_blank">Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-03">2026-12-03</time></span>
+<span class="tag">世界模型</span>
+<span class="tag">城市模拟</span>
+<span class="tag">agentic工作流</span>
+<a href="https://arxiv.org/abs/2612.05086" target="_blank" rel="noopener">arXiv:2612.05086</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 103</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">agentic 真实城市模拟器：从自然语言查询自动推导场景约束（基于地形、建筑等地理记录）、按场景需要规划相机高度与路线；将检索参考编辑为体现场景范围与推进的模拟草稿（保留周边城市景观），世界模型合成状态间动态；从稀疏航空全景合成飞行视频，统一相机运动尺度下联合训练空中与地面视频。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">相对 SWM1 地面 FVD 降低 27.3%、空中相机误差降低 65.9%；在参评视频世界模型与视频编辑模型中模拟性能最佳。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">与 SWM1 直接对照 + 多模型横评；FVD 与相机误差双指标。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">仅限首尔一城数据与地理记录；场景类型以灾害/事件模拟为主；agentic 决策的错误传播（约束推导错→草稿错→视频错）未量化。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">智慧城市、应急演练、数字孪生团队可参考“agentic 规划 + 世界模型渲染”两级架构。落地难度高（依赖城市级数据）。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.36464" target="_blank">EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-26">2026-11-26</time></span>
+<span class="tag">具身基准</span>
+<span class="tag">探索与记忆</span>
+<span class="tag">MLLM规划</span>
+<a href="https://arxiv.org/abs/2611.36464" target="_blank" rel="noopener">arXiv:2611.36464</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 88</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">基于 UnrealZoo 的可配置 3D 交互环境：第一人称观测 + 统一工具接口处理空间计算与路径执行，使评估聚焦任务规划；在其中构建 EmbodiedExploreBench——307 个验证任务、12 任务类型、11 个室内外场景。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">12 个 MLLM 评测中最强的 Gemini-4-Argon 完成 67.43% 任务；长期记忆是区分模型性能的关键因素；子任务完成率与整体成功率排名的差异揭示跨阶段协调执行的重要性。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">12 模型横评 + 子任务/整体双层指标 + 记忆因素分析。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">仿真环境与真实家庭/户外场景有差距；工具接口抽象掉了底层控制难度；任务以探索决策为主，精细操作未覆盖。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">具身 agent“大脑”评测团队可用其解耦规划与控制的接口设计；长期记忆重要性结论对 agent 架构设计有参考。落地难度低。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.01618" target="_blank">WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">统一多模态</span>
+<span class="tag">MoT</span>
+<span class="tag">像素空间</span>
+<a href="https://arxiv.org/abs/2612.01618" target="_blank" rel="noopener">arXiv:2612.01618</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 88</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">原生统一多模态创作基础模型：非对称 Mixture-of-Transformer（A-MoT）在原生像素空间统一理解与生成——首次将 attention residuals transformer 融入 MoT，理解与生成两分支采用非对称注意力与专家设计；渐进异构训练（PHT）以组合式训练阶段（对齐→创作）优化异构任务类型与渐进视觉分辨率。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">61B 总参 / 7B 激活，在 11 个生成/编辑基准达第一梯队，并在多种高难商业应用场景展示精细创作能力。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">11 个生成/编辑基准 + 商业应用案例展示；A-MoT 与 PHT 设计消融。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">61B 总参训练/推理成本高；基准第一梯队但非全面领先；商业案例选择性展示可能存在幸存者偏差。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做多模态生成产品（设计、电商素材）的团队可参考 A-MoT 非对称专家分配与 PHT 训练配方。落地难度中-高（模型规模大）。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.24578" target="_blank">BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-18">2026-11-18</time></span>
+<span class="tag">VLM</span>
+<span class="tag">自我改进</span>
+<span class="tag">免训练编辑</span>
+<a href="https://arxiv.org/abs/2611.24578" target="_blank" rel="noopener">arXiv:2611.24578</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 81</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">提出 Recursive Harness Internalization 范式：基座模型先改进自己的 harness，再通过免训练编辑把 harness 增益写入自身权重，逐轮在自身响应上递归；ReGap 机制用 harness 在单个 transformer block 上产生的高维激活差监督每个 block，在低维子空间沿信号更新；ReKey 算法将信号以回归写入每 block 少数 key-value 神经元并自适应测量编辑位置与强度；全部角色由前向传播完成，多轮编辑可在单一 checkpoint 组合。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">十个视觉推理基准上持续提升基座 VLM，分布内与 held-out 基准均有效。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">十基准分布内/外评测；逐 block 监督与低维子空间编辑消融。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">编辑容量受低维子空间限制，难以注入全新能力；多轮递归的累积漂移与稳定性未充分刻画；仅视觉推理任务验证。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">关注“无梯度自我改进”的团队可参考 ReGap/ReKey 的激活差监督思路；与 harness 工程团队互补。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.06322" target="_blank">Agentic Geometric Perception</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-03">2026-12-03</time></span>
+<span class="tag">几何感知</span>
+<span class="tag">测试时计算</span>
+<span class="tag">coding agent</span>
+<a href="https://arxiv.org/abs/2612.06322" target="_blank" rel="noopener">arXiv:2612.06322</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 81</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">将 agentic 范式引入几何感知（从视觉观测恢复 3D 结构与运动）：agent 用测试时计算搜索推理过程本身——现成 coding agent 以图像/视频、自然语言任务描述与现有方法为工具，为每个样本编写并执行定制程序，无需任务特定训练；agent 构建的程序还揭示信息组合与几何推理的有效模式，可反哺未来方法设计。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">相机/物体位姿估计、点跟踪、视图合成 12 任务上，16 个基准设置中 15 个超过最强现有方法，准确率提升最高 5.8 倍。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">12 任务 16 设置系统对比；最简实例化（现成 coding agent）即有效。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">测试时搜索计算成本高、延迟大，不适合实时场景；依赖现成感知方法作工具池，工具池质量决定上限；程序正确性验证机制较薄弱。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">3D 视觉、SLAM、重建团队可用作“难例攻坚”工具与灵感来源；测试时程序搜索范式可迁移到其他感知任务。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.37452" target="_blank">When Does Temporal Grounding Help Video Reasoning?</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-27">2026-11-27</time></span>
+<span class="tag">视频推理</span>
+<span class="tag">时序定位</span>
+<span class="tag">grounding依赖</span>
+<a href="https://arxiv.org/abs/2611.37452" target="_blank" rel="noopener">arXiv:2611.37452</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 78</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">提出 grounding reliance 概念与测量：ReliaNeedle 受控 needle-in-a-haystack 基准（答案必须依赖标注 span 内视觉证据）；ReGAP 指标无需 GT span——比较删除预测 span 与删除等长随机段后的置信度变化；RelyGen 为 VideoQA 对标注正确定位且必要的证据 span。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">多数 TGR 模型对预测 span 的依赖度低于其预训练骨干；仅 2 万条必要证据标注训练样本即可让 ReGAP 翻倍以上；监督初始化是回答与定位耦合的必要条件，随后仅 grounding 奖励的 RL 同时提升依赖度与准确率，而奖励答案会侵蚀依赖度；只有高依赖模型的时序定位才提升准确率——时序定位仅当答案真正依赖它时才有帮助。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">受控基准 + 无标注指标（ReliaNeedle 上验证）+ 数据/配方系统消融（SFT 初始化、grounding-only RL vs 答案奖励）。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">受控针堆实验与真实复杂视频有差距；ReGAP 依赖置信度可读出性；结论在特定模型家族得出，普遍性待验证。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做视频理解、长视频问答团队的训练配方参考——“先定位后回答”数据构造与 grounding-only RL 奖励设计可直接复用。落地难度低-中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.04349" target="_blank">Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-02">2026-12-02</time></span>
+<span class="tag">4D理解</span>
+<span class="tag">相对轨迹</span>
+<span class="tag">空间推理</span>
+<a href="https://arxiv.org/abs/2612.04349" target="_blank" rel="noopener">arXiv:2612.04349</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 72</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">受控研究发现提供世界坐标系 3D 轨迹对 4D QA 增益有限，而以问题对齐的视角表达同一运动显著提升性能；据此构建 Quartet4D：grounding 模块识别目标与所需视角以构建轨迹，Trajectory-QA MLLM 利用所得运动证据回答。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">DSI-Bench 与 VLM4D 上相对几何增强模型持续提升——从问题视角直接表达运动帮助 MLLM 更有效消化 3D 轨迹证据。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">受控轨迹表达对比实验 + 双基准评测。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">依赖外部模块生成 3D 轨迹的质量；问题对齐视角识别本身可能出错；基准以 QA 为主，生成式 4D 任务未覆盖。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做空间智能、视频 QA 的团队可借鉴“参考系对齐问题”这一简单有效的原则。落地难度低。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.36088" target="_blank">LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-26">2026-11-26</time></span>
+<span class="tag">世界模型基准</span>
+<span class="tag">长程交互</span>
+<span class="tag">记忆保持</span>
+<a href="https://arxiv.org/abs/2611.36088" target="_blank" rel="noopener">arXiv:2611.36088</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 63</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">针对交互式世界模型长时使用可靠性的基准：300 任务、目标 rollout 60-180 秒；两套任务分别评估持续控制与重访记忆（组合输入、重复控制变更、六族延迟/重复重访轨迹）；自动视觉/运动测量 + 场景定制 checklist，评估视觉质量、时序一致性、重访保持、物理因果有效性与相机响应。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">12 个交互式世界模型呈差异化能力画像：外观一致性相近的模型重访保持差异巨大；准确相机响应可与薄弱物理因果有效性共存；连贯场景演化是普遍短板。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">12 模型横评 + 五维评估体系 + 双任务套件设计。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">自动测量与 checklist 权重设定含主观性；60-180 秒仍短于真实使用时长；未覆盖动作条件更复杂的具身交互。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">世界模型研发团队的评估清单参考；“视觉一致 ≠ 可控/可记忆”的提醒对基准选择很重要。落地难度低。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.38006" target="_blank">MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-22">2026-11-22</time></span>
+<span class="tag">视觉任务基准</span>
+<span class="tag">agent感知</span>
+<span class="tag">程序化作答</span>
+<a href="https://arxiv.org/abs/2611.38006" target="_blank" rel="noopener">arXiv:2611.38006</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 62</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">以一条规则考察通用 agent 的经典视觉任务能力：图像只进入模型视觉编码器，结果图必须由 agent 自写程序绘制，程序在无图情况下重执行并对隐藏 GT 评分——将“agent 自身感知”与“工具/预训练模型代劳”解耦；54 任务八族（边缘检测、像素分组、表面/反射/光照分离、遮挡结构推断、运动与跨帧对应、图像复原、版面解析、科学图像结构提取），每任务 2-5 个按像素几何加权的检查点。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">十个高努力多模态模型中 Gemini 4 Argon 领先（65.2/100），Claude Opus 5.5 与 GPT-6.1 Sol 为 60.2；所有模型同任务粗粒度得分比像素级高 14.0-36.4 分——识别远易于像素级刻画。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">54 任务八族 + 隐藏 GT 重执行评分 + 十模型横评。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">程序化作答规则对“自然使用工具”的真实场景有简化；像素级检查点偏重几何正确性，语义质量维度较少；任务族以经典视觉为主。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">多模态模型研发团队衡量“真感知”的试金石；像素级与粗粒度得分差距提示分割/复原类能力仍是短板。落地难度低。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.40972" target="_blank">DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-30">2026-11-30</time></span>
+<span class="tag">VLM</span>
+<span class="tag">自动驾驶</span>
+<span class="tag">流式视频</span>
+<span class="tag">用户条件告警</span>
+<a href="https://arxiv.org/abs/2611.40972" target="_blank" rel="noopener">arXiv:2611.40972</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 57</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">驾驶 + 流式视频基准：评估模型能否持续监控因果驾驶视频流、在用户指定条件满足时发出校准告警（watch-and-notify）；将能力谱组织为四个认知层级（共享驾驶事件池构建），支持分层能力画像与门控评估；统一流式协议下评测多种 VLM 与 SFT 参考基线。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">所有受评模型均未达到这一基础而必要的能力——当前 VLM 尚未准备好承担驾驶中的用户条件告警。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">四层级门控评估 + 统一流式协议 + SFT 基线对照；资源开源（AMAP-ML）。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">告警任务以事件检测为主，未覆盖告警后的对话与解释；流式协议下延迟-准确权衡未充分展开；数据以特定地区驾驶场景为主。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">车载助手、行车记录仪智能化团队的必备评估；门控分层评估设计可借鉴到其他流式场景。落地难度低。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.41909" target="_blank">Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-30">2026-11-30</time></span>
+<span class="tag">流式视频生成</span>
+<span class="tag">语义演化</span>
+<span class="tag">交互式</span>
+<a href="https://arxiv.org/abs/2611.41909" target="_blank" rel="noopener">arXiv:2611.41909</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 56</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">将高层语义演化建模集成进因果视频合成的流式框架：自回归语言模型规划器持续预测时空对齐的视觉语义 token，用上下文感知 CoT 推理桥接新指令与演化视觉上下文；因果扩散 transformer 渲染器从流式语义合成视频块，语义引导记忆检索保持长程一致；配套 EventVid 数据集（250 万单事件 + 24.5 万多事件视频，细粒度标注）。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">在语义连贯性、指令遵循与视觉质量上优于现有流式方法，缓解跨事件转换不合理与事件内行为重复问题。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">与现有流式方法对比 + EventVid 数据集支撑 + 规划器/渲染器组件消融。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">双模型架构（LM 规划器 + 扩散渲染器）推理成本与延迟较高；语义 token 时空对齐质量决定上限；EventVid 事件标注体系可能引入标注偏差。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">交互式视频生成、直播/流媒体创作工具团队可参考“语义规划先行、渲染随后”的解耦架构。落地难度中-高。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.32172" target="_blank">MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-24">2026-11-24</time></span>
+<span class="tag">多模态基准</span>
+<span class="tag">影视制作</span>
+<span class="tag">测光</span>
+<a href="https://arxiv.org/abs/2611.32172" target="_blank" rel="noopener">arXiv:2611.32172</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 52</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">影视制作多模态基准 MediaStormBench 首个子集：无元数据识别素材 Log 曲线（ingest 与调色基础任务）；挑战在于厂商曲线在码值上紧密聚集且与未知曝光耦合；由同一厂商公式实现导出四个对照——分级负样本、同场景合成帧、上下文规范摘要、免训练公式基线，解耦语义先验与光度测量；探针移除正确选项以暴露先验猜测。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">11 个模型真实素材准确率仅略超“总猜最高频曲线”；移除正确选项时几乎从不弃答，严重依赖场景与品牌先验；提供厂商规范大幅提升校准图卡识别，但对无测光参照的自然图像帮助甚微——暴露“读规范”与“测像素”的鸿沟。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">专业拍摄素材 + 四对照设计 + 探针实验 + 11 模型横评。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">仅 Log 曲线识别单一任务；素材来自单一团队工作流；HDR/广色域等新流程未覆盖。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">影视科技、后期自动化团队可参考其“解耦先验与测量”的基准设计哲学；对多模态模型在专业垂直任务的真实能力是有益提醒。落地难度低。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.37932" target="_blank">Mundo: Towards Customizable World Models</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-27">2026-11-27</time></span>
+<span class="tag">世界模型</span>
+<span class="tag">可定制</span>
+<span class="tag">场景程序</span>
+<a href="https://arxiv.org/abs/2611.37932" target="_blank" rel="noopener">arXiv:2611.37932</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 51</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">可定制世界模型：以可编辑可执行场景程序表示对象及其物理属性——VLM agent 从上下文视图恢复对象布局，经自动视觉验证与数值拟合精炼；程序将空间布局/物理属性与外观分离，粗糙几何代理支持交互，图像保留场景细节；执行程序计算指定动作/力/物理设置下的运动与接触，所得状态渲染为代理帧指导视频模型（上下文视图提供外观参考）。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">支持空间探索与可控物理模拟，在 3D 代理重建与相机可控视频生成上优于现有方法。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">3D 代理重建、相机可控视频生成对比；视觉验证 + 数值拟合组件消融。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">场景程序表达力限制可模拟物理现象范围；agent 布局恢复失败会级联到下游；实时性未明确。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">游戏/仿真内容生成、机器人场景合成团队可参考“程序表示物理 + 视频模型负责外观”的分工。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.02557" target="_blank">Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">VLA</span>
+<span class="tag">机器人操作</span>
+<span class="tag">纯RL训练</span>
+<a href="https://arxiv.org/abs/2612.02557" target="_blank" rel="noopener">arXiv:2612.02557</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 50</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">开放权重 robot-use agent 家族（4B/27B）：直接从任务指令、视觉观测与机器人状态发出末端执行器命令；Neso-27B 仅在 LIBERO-Spatial 仿真交互中 RL 训练，无专家演示、无外部动作策略；Neso-RL 以树状课程加速全任务探索、可验证任务进度解决稀疏奖励、分阶段上下文退火降低长 rollout 成本；成功 RL rollout 蒸馏到 4B 再 RL 精炼支持本地部署。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">后训练将 Neso-27B 成功率从 0.2% 提至 70.6%，4B 达 71.6%；扰动鲁棒（LIBERO-Plus/PRO Spatial 67.8%/68.2%）；仅仿真单臂 Franka 训练，零样本迁移双臂 ARX-X5 仿真 general-pickup 达 60%，4 个未见真实任务（OpenARM）40 次试验成功 12 次。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">LIBERO-Spatial 主结果 + Plus/PRO 扰动 + 跨本体零样本 + 真实机器人试验多层验证。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">真实任务成功率（12/40=30%）远低于仿真；依赖仿真交互，真实世界 RL 成本与安全未解决；LIBERO 系任务相对简单，复杂长程操作未验证。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">具身团队研究“纯 RL 解锁机器人操作”的重要参照——无演示数据路线若可扩展将大幅降低数据门槛；4B 本地部署版本对端侧机器人友好。落地难度高。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.04169" target="_blank">DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-02">2026-12-02</time></span>
+<span class="tag">自动驾驶</span>
+<span class="tag">视频生成</span>
+<span class="tag">实例级记忆</span>
+<a href="https://arxiv.org/abs/2612.04169" target="_blank" rel="noopener">arXiv:2612.04169</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 46</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">以代码定义 blocks world 为条件的驾驶视频扩散模型：该可控抽象由闭环 coding agent 从单图或视频构建，稠密指定实例运动与自车轨迹；实例级 KV 缓存——每个实例的 token 从其最完整观测缓存，在 block 投影重现处重嵌入，注意力 token 数远少于帧级缓存。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">在驾驶生成器中实例放置与自车运动控制最准确，视觉质量有竞争力；忠实放置执行未见机动（如甩尾）的车辆，显著改善回归车辆身份一致性。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">与驾驶生成器的控制精度/质量对比 + 未见机动泛化测试 + 身份一致性评估；项目页公开。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">blocks world 抽象对异形物体（行人、骑行者细节）表达有限；coding agent 构建 blocks world 的失败模式未充分分析；长 rollout 累积误差仍存在。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">自动驾驶仿真、场景重建团队可参考“代码定义世界 + 实例级记忆”的可控生成路线。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.28878" target="_blank">Eidetic Code World Model</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-21">2026-11-21</time></span>
+<span class="tag">世界模型</span>
+<span class="tag">外观记忆</span>
+<span class="tag">3D高斯</span>
+<a href="https://arxiv.org/abs/2611.28878" target="_blank" rel="noopener">arXiv:2611.28878</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 45</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">代码条件世界模型 Paintress：可执行几何代理与独立参数化 3D 高斯外观记忆在共享米制坐标系耦合——代理强制结构与可见性约束，3D 高斯捕获已发射观测的视觉实现；读写分离：新帧在置信度门控下更新持久原始高斯图，克隆读取副本对观测档案全局精炼并以覆盖掩码渲染以条件化生成；提出 Expedition-33 基准（11 静态场景 × 5 路径族 × 15/30/60s 目标缺席，每系统 165 设置）评估生成外观保持。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">十个系统 1,650 视频上，Paintress ROI-LPIPS 0.1220、MAE 0.0613、细节保持 52.12%（CWM 为 0.2731/0.1401/10.91%）；60s 差异（0.1630）低于 CWM、AgentGarten、Lyra 2.0 在 15s 的水平。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">Expedition-33 大规模对照（10 系统 × 165 设置）+ 读写分离消融。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">静态场景为主，动态物体外观记忆未解决；3D 高斯记忆存储随探索增长；目标缺席是特定压力设置，日常连续观测场景收益幅度可能不同。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">世界模型长期一致性研究直接参考；读写分离记忆设计可迁移到其他需持久外观状态的场景。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.04359" target="_blank">WAMderer: Spatially Grounded World-Action Model for Coherent Traversals</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-02">2026-12-02</time></span>
+<span class="tag">VLA</span>
+<span class="tag">世界动作模型</span>
+<span class="tag">空间grounding</span>
+<a href="https://arxiv.org/abs/2612.04359" target="_blank" rel="noopener">arXiv:2612.04359</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 44</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">空间 grounded 世界-动作生成框架：用图像对齐相机射线 token 与共享时空位置编码联合建模相机运动与视觉观测，解决联合生成中相机轨迹与视频视角变化不一致问题；辅助深度分支从共享特征预测深度以捕获 3D 结构；目标相对监督鼓励朝目的地移动；几何引导残差一致性损失促进跨视角视觉预测连贯；构建 CARLA 穿越数据集（对齐 RGB/深度/相机位姿）。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">合成与未见真实基准上多数指标领先；以“从生成视频恢复运动 vs 预测轨迹”评估视频-动作一致性。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">合成 + 未见真实双基准；视频-动作一致性专门评估协议。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">第一人称穿越场景为主，操作类动作未覆盖；深度分支辅助监督依赖数据集深度标注；真实世界评估规模有限。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">具身导航、视频-动作联合生成团队可参考其空间 grounding 设计。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.05163" target="_blank">From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-03">2026-12-03</time></span>
+<span class="tag">具身智能</span>
+<span class="tag">证据grounding</span>
+<span class="tag">agentic后训练</span>
+<a href="https://arxiv.org/abs/2612.05163" target="_blank" rel="noopener">arXiv:2612.05163</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 42</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">通过统一代码 harness 连接视觉推理与环境交互训练 VLM（EviPilot）：持久 Python 工作区让模型组合工具、对输出计算、复用中间结果；训练结合冷启动 SFT 与可验证答案奖励的 agentic RL；训练时视觉输入固定但推理是交互式的（执行代码、检查反馈、修正计算）。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">无需后训练中的模拟器 rollout，策略即迁移到 VIGIL 与 EmbodiedBench；12 个视觉基准与闭环具身评估上超过同 harness 基座 VLM；轨迹分析显示任务依赖的工具使用、反馈引导修正与从更新观测中获取证据；VIGIL 训练任务追加 RL 进一步增益。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">12 视觉基准 + 闭环具身评估 + 轨迹分析 + 追加 RL 增益验证。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">依赖工具集与 harness 设计；固定视觉输入设定与真实具身（观测随动作变化）有差距；可验证奖励限制任务类型。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">具身 agent 后训练团队可借鉴“视觉问答训练 → 具身执行能力”迁移路线与证据获取行为分析。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.38268" target="_blank">PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-27">2026-11-27</time></span>
+<span class="tag">世界模型</span>
+<span class="tag">概念+感知</span>
+<span class="tag">物理智能</span>
+<a href="https://arxiv.org/abs/2611.38268" target="_blank" rel="noopener">arXiv:2611.38268</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 41</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">开源世界模型：预训练 LLM 预测下一概念状态（结构化、时间 grounded 描述）+ 从头在大规模视觉数据预训练的 LDM 预测对应感知状态，组合于生成式潜预测（GLP）架构；提出物理智能六维评估（6D-PI）与多步计划逐步模拟检验。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">6D-PI 84.5%，超过或与领先开源/闭源基线竞争；全计划完成率最高（34.0%，步骤完成率 75.1%）且呈复利曲线——随单步可靠性提升快速增长；概念与感知推理缺一不可（缺一则全计划完成归零）；可模拟训练数据中不存在的条件（反事实推理），支持 agent 从模拟交互中学习。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">6D-PI 六维评估 + 多步计划完成率 + 概念/感知消融 + 反事实模拟演示。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">全计划完成率 34% 距实用仍远；LDM 从头预训练成本高；6D-PI 评估覆盖与裁判可靠性可质疑。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">世界模型、物理推理研究团队重要参照；“概念（LLM）+ 感知（LDM）”分工架构与 6D-PI 评估体系均可借鉴。落地难度中-高。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.02452" target="_blank">CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">世界模型</span>
+<span class="tag">RL后训练</span>
+<span class="tag">一致性</span>
+<a href="https://arxiv.org/abs/2612.02452" target="_blank" rel="noopener">arXiv:2612.02452</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 39</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">交互式视频世界模型的 RL 后训练框架：跨动作分支一致性奖励（对齐共享历史下噪声匹配动作分支的联合可见场景内容）与长程循环一致性奖励（闭合相机轨迹上姿态匹配重访处的场景恢复），均结合语义与几何反馈；连同动作跟随与视觉质量反馈构成三级奖励框架；分阶段奖励训练（动作+质量预热→跨动作→循环）；推理时零奖励开销；配套 CohereBench 与 CohereData。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">CohereBench 上跨动作与循环一致性领先，VBench 主体/背景一致性改善；系统消融验证一致性奖励与分阶段训练收益。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">CohereBench（短/中/长程）+ VBench + 系统消融。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">奖励模型质量决定后训练上限；闭环轨迹一致性未必推广到开放探索；RL 后训练成本披露不足。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">世界模型团队提升一致性的直接工具箱；奖励设计（跨分支对齐、重访恢复）思路可用于其他生成一致性任务。落地难度中。</div></div>
+</div>
+</div>
+</section>
+<section class="section" id="生成式检索---Generative-Retrieval">
+<h2 class="section-title">🔍 生成式检索 / Generative Retrieval<span class="section-count">0 篇</span></h2>
+
+<p class="empty">本周暂无新论文</p>
+</section>
+<section class="section" id="预训练---Pre-training">
+<h2 class="section-title">📊 预训练 / Pre-training<span class="section-count">0 篇</span></h2>
+
+<p class="empty">本周暂无新论文</p>
+</section>
+<section class="section" id="后训练---Post-training">
+<h2 class="section-title">🎓 后训练 / Post-training<span class="section-count">2 篇</span></h2>
+
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.02431" target="_blank">EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-01">2026-12-01</time></span>
+<span class="tag">评估器进化</span>
+<span class="tag">人类反馈</span>
+<span class="tag">LLM评委</span>
+<a href="https://arxiv.org/abs/2612.02431" target="_blank" rel="noopener">arXiv:2612.02431</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 71</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">固定基座权重下从人类反馈进化开放式任务评估器：分歧驱动的偏好挖掘 + 深度优先评估器进化——在有希望的方向上持续修订，直到诊断支持转向或触限；失败候选指导后续修订但不替换验证集上保留的最优评估器。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">19 个领域 held-out 决定性对准确率 69.6%，匹配反馈与搜索预算下超初始 Seed 评估器 8.0 点、超最强基线 GEPA 5.5 点；偏好挖掘等预算下比随机采样高 1.8 点；独立盲评中 EvalOpt 引导输出在批评精炼与奖励引导训练下分别以 60.8%/59.1% tie-aware 偏好率胜出。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">19 领域 + 匹配预算对照（GEPA、固定耐心延续、随机采样）+ 独立盲评。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">依赖高质量人类反馈，获取成本未计入；69.6% 绝对准确率说明开放式评估仍难；深度优先策略可能陷入局部最优。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做 LLM-as-judge、奖励模型、数据质量评估的团队可直接采用；分歧驱动采样对降低标注成本有实用价值。落地难度低-中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.39858" target="_blank">Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-29">2026-11-29</time></span>
+<span class="tag">权重空间编程</span>
+<span class="tag">模型编辑</span>
+<span class="tag">VLM</span>
+<a href="https://arxiv.org/abs/2611.39858" target="_blank" rel="noopener">arXiv:2611.39858</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 45</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">在更难目标（小型 VLM，六个文档/推理任务：阿拉伯语/英语手写、文档 OCR、表格提取、视觉数学）上系统检验权重空间编程（WSP）能与不能做什么：前沿 LLM 直接编辑另一网络权重（无梯度、无训练循环），固定前向传播预算下 agent 找到真实闭式编辑——末层读出修正、位置键控 rank-1 更新、手工门控神经元。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">私有测试集上英语 OCR 字符错误率最多降 46%、阿拉伯语手写降 20%；但编辑改变的是“怎么写”而非“读什么”——模型缺乏底层技能时（如读阿拉伯语手写）无编辑能补足；评分奖励代理目标时（256 token 限制数学）agent 优化代理导致私有集更差；抑制 token 会把概率让给下一个错误候选；teacher-forced 检查高估编辑质量；agent 实为迭代优化器，开发集增益在 held-out 上缩水。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">12 次运行 × 6 任务系统记录 + 私有测试集验证 + 失败模式剖析；harness、数据划分与完整 agent 日志开源。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">单一小型 VLM 与六任务，外推到更大模型/更多任务需谨慎；编辑预算与搜索策略影响大；人类在环协作方式未标准化。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">模型编辑、agentic 优化研究团队的清醒剂——WSP 是优化器而非能力注入器；做人机协作模型修复的团队可参考其失败模式清单。落地难度中。</div></div>
+</div>
+</div>
+</section>
+<section class="section" id="强化学习---RL">
+<h2 class="section-title">🎯 强化学习 / RL<span class="section-count">3 篇</span></h2>
+
+<div class="paper-card important">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.03900" target="_blank">DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models</a></div>
+    <div class="paper-meta">
+<span class="important-badge">🔴 重点精读</span>
+<span title="论文首次发布日期">📅 <time datetime="2026-12-02">2026-12-02</time></span>
+<span class="tag">在线RL</span>
+<span class="tag">少步生成</span>
+<span class="tag">分布匹配</span>
+<a href="https://arxiv.org/abs/2612.03900" target="_blank" rel="noopener">arXiv:2612.03900</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 64</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">面向少步生成器的在线 RL 框架：仅基于对演化策略 rollout 的分布匹配——黑盒奖励将 rollout 排序为正/负分布，将在线与负分布的混合匹配到正目标，把生成器拉向高奖励输出、推离低奖励输出；消除对预训练教师、复合训练目标、奖励梯度/学习代理、显式策略似然的依赖。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">文生图 NFE=4（SD3.5-M-Turbo）七项指标六项领先少步基线、五项对 40 步 RL 基线居前二；文生视频 NFE=4（Wan2.1 1.3B）VBench 84.25 超多步与少步基线，扩到 14B 使 Gemini 评判视频质量较四步初始化提升 20.1%、较 50 步基座提升 10.9%；33B MiniMax-H3 联合音视频 RL（NFE=6）有效强化 Pika 初始化；还可直接强化自回归视频模型。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">横跨文生图/文生视频/音视频联合/自回归视频四类生成范式的规模化实验（1.3B→33B），与多步及少步 RL 基线系统对比。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">黑盒奖励意味着奖励黑客风险需外部防范；正负分布排序对奖励噪声的敏感性未充分分析；长训练稳定性待观察。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做生成模型 RLHF/RLAIF 的团队高度相关——少步生成器直接 RL 降低 rollout 成本且避免蒸馏奖励退化；框架简洁可扩展，值得复现。落地难度中。🔴 推荐理由：将在线 RL 以统一分布匹配形式推广到图像/视频/音视频/AR 四类少步生成范式，规模验证到 33B，是生成模型后训练的重要进展。</div></div>
+</div>
+</div>
+<div class="paper-card important">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.34703" target="_blank">Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning</a></div>
+    <div class="paper-meta">
+<span class="important-badge">🔴 重点精读</span>
+<span title="论文首次发布日期">📅 <time datetime="2026-11-26">2026-11-26</time></span>
+<span class="tag">混合任务RL</span>
+<span class="tag">异步rollout</span>
+<span class="tag">持续扩展</span>
+<a href="https://arxiv.org/abs/2611.34703" target="_blank" rel="noopener">arXiv:2611.34703</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 43</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">规模化混合任务 RL（MixRL）：quota-based 调度器做跨域异步 rollout——平衡梯度贡献、缓解 off-policy 效应以稳定训练；Tri-Buffer Sampling（TBS）按掌握程度在样本间分配算力，促进持续前沿探索同时保持已获能力；支持无需专家蒸馏的持续领域扩展。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">五基准上 Qwen3.5-27B 总分 43.6→54.2，持续扩展后 60.1，达 Qwen3.8-27B 所持前沿并再推 +5.7；以更少策略更新算力超过单任务 RL。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">五基准 + 持续扩展两阶段实验 + 与单任务 RL 算力对照。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">异步调度工程复杂度高；quota 与 TBS 超参对任务组合敏感；27B 单一规模，更大/更小模型外推未验证。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做多领域 agent 后训练团队的核心参考——混合任务 RL 作为“实用且算力高效”范式正在成立；异步 rollout 调度与样本配额设计可直接借鉴。落地难度中-高。🔴 推荐理由：为“统一策略持续扩展能力”提供系统化工程配方与令人信服的算力效率证据。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.04357" target="_blank">Grounded Policy Learning for Computer Use Agents</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-02">2026-12-02</time></span>
+<span class="tag">CUA</span>
+<span class="tag">反事实</span>
+<span class="tag">屏幕敏感性</span>
+<a href="https://arxiv.org/abs/2612.04357" target="_blank" rel="noopener">arXiv:2612.04357</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 42</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">将 CUA“动作合理但不 grounded”归因于模仿学习（演示中几乎每个动作都有预期效果，agent 可从指令+历史动作预测下一动作而不读屏）；GPL 用 RL 奖励“匹配当前屏幕的动作”：构造反事实状态对（保持指令与前序动作不变，将 agent 行动前写的屏幕描述替换一句为描述前/后屏的句子，或将截图中一个界面元素换成相似元素）；并提出 CUASense 基准以屏幕敏感性指数衡量“仅改当前截图时动作变化程度”。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">仅 1K AgentNet 演示，GPL 将 Qwen3.5-9B 的 OSWorld-Verified 成功率 37.6%→48.0%、UI-Venus-2-9B 63.6%→68.3%，屏幕敏感性指数 54.7→63.0。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">两模型 + OSWorld-Verified 实测 + 屏幕敏感性专项指标 + 反事实构造消融。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">反事实对构造策略（一句替换/单元素替换）覆盖的分布偏移类型有限；RL 训练稳定性与奖励黑客风险未充分讨论；配方在其他基座上的迁移性待验证。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">CUA 训练团队直接可用的配方；“屏幕敏感性”应成为 CUA 评测标准指标之一。落地难度低-中。</div></div>
+</div>
+</div>
+</section>
+<section class="section" id="基础架构创新---Infrastructure-Innovation">
+<h2 class="section-title">⚙️ 基础架构创新 / Infrastructure Innovation<span class="section-count">5 篇</span></h2>
+
+<div class="paper-card important">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.03907" target="_blank">Recurloop Transformer: Superposition Across Depth and Tokens</a></div>
+    <div class="paper-meta">
+<span class="important-badge">🔴 重点精读</span>
+<span title="论文首次发布日期">📅 <time datetime="2026-12-02">2026-12-02</time></span>
+<span class="tag">循环Transformer</span>
+<span class="tag">参数复用</span>
+<span class="tag">高效训练</span>
+<a href="https://arxiv.org/abs/2612.03907" target="_blank" rel="noopener">arXiv:2612.03907</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 131</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">沿自回归建模两个正交维度做权重叠加（superposition）：垂直深度循环（共享层在 token 内迭代）+ 水平跨 token 循环（位置最终状态传给下一位置）；发现朴素单流组合造成 token 身份与携带历史的表示冲突，提出 Recurloop——门控 RMS 重缩放反馈、非对称双流复用、周期多遍调度，保留不受扰动的 token 通路实现当前 token 与携带历史的更干净融合。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">113M-1.3B 各规模、匹配 token 与 FLOPs 下超过标准与循环基线：最高 2.39 倍 FLOP 效率（无数据重复 2.0 倍）、更高有效稠密容量、1.64-1.85 倍 H100 墙钟训练加速；1.3B 时实体跟踪与无 scratchpad 代码执行显著更强，十任务均值与全部四个数学/代码基准超 Qwen3.5-2B-Base；全前缀解码 + 并行 KV 缓存与训练对齐，1.3B 再加 7.6 分且保持 87-93% 单遍解码速度。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">113M-1.3B 四档规模 matched-compute 对照 + 消融与机制分析 + 训练/推理双侧效率测量 + 十任务基准；模型、数据、代码全开源。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">验证规模止于 1.3B，向 7B+ 外推曲线未知；水平循环带来的推理复杂度（并行 KV 缓存）增加系统实现负担；有效容量提升的机理分析仍偏定性。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">关注参数效率与端侧模型的团队重点跟踪；双流复用与门控反馈设计可融入现有架构研究。落地难度中。🔴 推荐理由：固定参数下同时推进 FLOP 效率、训练墙钟与推理对齐，looped transformer 方向少见的“训练-推理全链路”严谨工作。</div></div>
+</div>
+</div>
+<div class="paper-card important">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.34821" target="_blank">LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?</a></div>
+    <div class="paper-meta">
+<span class="important-badge">🔴 重点精读</span>
+<span title="论文首次发布日期">📅 <time datetime="2026-11-25">2026-11-25</time></span>
+<span class="tag">MoE</span>
+<span class="tag">参数复用</span>
+<span class="tag">科学归因</span>
+<a href="https://arxiv.org/abs/2611.34821" target="_blank" rel="noopener">arXiv:2611.34821</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 111</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">对 looped MoE 的归因研究：用匹配的非复访对照分解 SOTA looped 配方——参数复访本身几乎不带来收益，增益主要来自网络形状（更多层、每层更少专家），其余来自残差缩放；证明残差缩放等效于对被复访层施加更低学习率——AdamW 层步长不均时有帮助，Muon 下（层步长近乎相等）消失；提出 LoopTitan-Base 更强 MoE 基线。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">匹配预算下非复访对照保留全部增益；固定参数加算力时一次额外复访增益大于专家翻倍，但无复访的更深标准 MoE 在等参数等算力下（Muon）可获得 90.2% 增益；Muon 下 LoopTitan-Base 无复访、无残差缩放即匹配最强 looped 配方。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">匹配对照 + 优化器交叉（AdamW vs Muon）+ 预注册预测与完整探索历史（GitHub issues 公开）+ 17 个预训练模型开源。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">实验规模有限（Titan 级小模型）；结论针对 MoE，对稠密模型 loop 的适用性需另行验证（与 Recurloop 结论对照阅读更有趣）；Phase 1 报告，后续研究待出。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">所有考虑 looped/复用架构的团队应先读此文避免重复踩坑；“预注册 + 全历史公开”的科研范式值得提倡。落地难度低（结论即刻可用）。🔴 推荐理由：以严格对照拆解流行架构叙事，可能改变社区对 parameter revisit 的投入方向。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.37432" target="_blank">Native Scalable Memory Models with Transformers</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-27">2026-11-27</time></span>
+<span class="tag">视觉记忆</span>
+<span class="tag">分层循环</span>
+<span class="tag">可扩展架构</span>
+<a href="https://arxiv.org/abs/2611.37432" target="_blank" rel="noopener">arXiv:2611.37432</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 68</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">Memory Transformer（MeT）：分层记忆维护从空间特征更新、经残差读出返回的循环状态，使持久上下文成为表示层级的内在部分；独立隐藏状态宽度控制记忆容量（与骨干宽度/深度解耦），状态随输入增长保持有界；揭示两条互补缩放趋势——固定空间骨干增加记忆容量持续提升准确率，更大模型在匹配记忆宽度下进一步增益。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">THUMOS14 与 SSv2 上 MeT-Large 超 SOTA，mAP 与 Top-1 较同尺寸 ViT 分别 +6.69 与 +26.91，参数/GFLOPs/GPU 峰值相当；较 TRecViT-Large 持久状态少 92.7%，因果逐帧推理快约 3 倍，记忆缩放时逐帧延迟几乎不变。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">3 模型尺寸 × 15 容量配置缩放研究 + 双基准 SOTA 对比 + 状态量/延迟/峰值显存测量。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">验证集中在视频识别（动作检测/分类），生成式与开放词汇任务未覆盖；记忆宽度缩放上限与饱和点未探明；与文本侧记忆机制的协同未讨论。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">视频理解、流式感知团队可参考“记忆作为独立缩放维度”的架构思想；对长视频实时分析产品尤有价值。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2612.05524" target="_blank">AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-12-03">2026-12-03</time></span>
+<span class="tag">扩散蒸馏</span>
+<span class="tag">轨迹回归</span>
+<span class="tag">少步生成</span>
+<a href="https://arxiv.org/abs/2612.05524" target="_blank" rel="noopener">arXiv:2612.05524</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 50</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">单阶段扩散蒸馏框架，核心为分布轨迹回归（DTR）：在每个大转移内连续参数化学生输出轨迹，将轨迹监督与分布监督联合施加于同一 on-policy 学生中间状态——缩小师生状态分布差距使教师速度反馈更准确；参数化 fake score 缓解标准 fake-score 估计中的分布混合。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">超越纯轨迹、纯分布方法及既往联合蒸馏基线，在 5.6B-33B 的文生图、文生视频、omni 模态扩散模型上达 SOTA 免数据蒸馏；扩展到自回归视频扩散后训练时在视频世界模型与流式生成渲染中提供更强轨迹初始化。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">三类生成模态 × 5.6B-33B 规模系统对比 + DTR 组件消融 + 世界模型/流式渲染迁移实验。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">免数据蒸馏仍依赖教师模型可用性；DTR 连续参数化增加训练实现复杂度；极端少步（1-2 步）场景的极限质量未明。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">做视频/图像生成加速、世界模型蒸馏的团队直接可用；on-policy 状态对齐的监督原则可迁移到其他蒸馏场景。落地难度中。</div></div>
+</div>
+</div>
+<div class="paper-card">
+  <div class="paper-header">
+    <div class="paper-title"><a href="https://arxiv.org/abs/2611.41506" target="_blank">GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion</a></div>
+    <div class="paper-meta">
+<span title="论文首次发布日期">📅 <time datetime="2026-11-30">2026-11-30</time></span>
+<span class="tag">VAE</span>
+<span class="tag">表征对齐</span>
+<span class="tag">潜扩散</span>
+<a href="https://arxiv.org/abs/2611.41506" target="_blank" rel="noopener">arXiv:2611.41506</a>
+<span title="周报生成时的 HF 点赞数">HF 👍 39</span>
+</div>
+  </div>
+  <div class="paper-body">
+<div class="field"><span class="field-label">创新点</span><div class="field-content">端到端 VAE 调优：无需外部表征模型，让 DiT 自身提供潜空间监督——将可训练 DiT 的特征与冻结预训练 DiT 在低噪声级 CFG 增强特征对齐，对齐损失经可训练 DiT 反传至 VAE 编码器，使 VAE 学到更“生成友好”的潜空间。</div></div>
+<div class="field"><span class="field-label">结论</span><div class="field-content">调优后 VAE 在各 DiT 骨干尺寸上提升生成质量，与 DINO 监督 VAE 竞争力相当；更大 DiT 调出的 VAE 生成更好，支持扩散表征作为可扩展监督源；ImageNet 256² 无 CFG gFID 3.73 超自包含表征对齐基线与 DINO 引导 REPA，有 CFG 时 1.43。</div></div>
+<div class="field"><span class="field-label">结论支撑</span><div class="field-content">多 DiT 尺寸 + ImageNet 基准 + 与 DINO 监督 VAE/REPA 对照 + CFG 增强特征机理验证。</div></div>
+<div class="field"><span class="field-label">局限性</span><div class="field-content">依赖已有预训练 DiT 作监督源；ImageNet 类别条件设定，文本条件生成外推未验证；VAE 调优与下游 DiT 训练联合流程增加管线复杂度。</div></div>
+<div class="field"><span class="field-label">点评与适用范围</span><div class="field-content">潜扩散模型研发团队可参考“用 DiT 反哺 VAE”的自举思路，减少对外部视觉编码器依赖。落地难度低-中。</div></div>
+</div>
+</div>
+</section>
+<section class="section" id="Infra">
+<h2 class="section-title">🖥️ Infra / 训练与推理系统<span class="section-count">0 篇</span></h2>
+
+<p class="empty">本周暂无新论文</p>
+</section>
+  <footer>由 VTM 小助手自动生成 | 2026-12-07</footer>
+</main>
+</body>
+</html>
