@@ -1,0 +1,50 @@
+Freehand: The Bitter Lesson Comes to Agent Harnesses | https://arxiv.org/abs/2612.02442
+AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks | https://arxiv.org/abs/2611.41434
+AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt? | https://arxiv.org/abs/2611.38800
+EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training | https://arxiv.org/abs/2611.41901
+Skill-Venus: Towards Agent-Oriented Skill Search | https://arxiv.org/abs/2611.38132
+Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation | https://arxiv.org/abs/2612.02084
+3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities | https://arxiv.org/abs/2612.01413
+VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation | https://arxiv.org/abs/2611.38151
+Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem | https://arxiv.org/abs/2612.02356
+LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model | https://arxiv.org/abs/2611.37375
+USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation | https://arxiv.org/abs/2612.03411
+PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization | https://arxiv.org/abs/2612.02018
+Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents | https://arxiv.org/abs/2612.06137
+MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution | https://arxiv.org/abs/2611.36706
+Time to Ground: Can GUI Grounding Match Human Efficiency? | https://arxiv.org/abs/2611.41659
+PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act | https://arxiv.org/abs/2612.00725
+EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments | https://arxiv.org/abs/2612.04362
+Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond | https://arxiv.org/abs/2612.02428
+EponaX: Recipes for Training and Deploying World-Action Models in the Real World | https://arxiv.org/abs/2611.35081
+Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model | https://arxiv.org/abs/2612.03216
+Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky | https://arxiv.org/abs/2612.05086
+EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory | https://arxiv.org/abs/2611.36464
+WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation | https://arxiv.org/abs/2612.01618
+BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization | https://arxiv.org/abs/2611.24578
+Agentic Geometric Perception | https://arxiv.org/abs/2612.06322
+When Does Temporal Grounding Help Video Reasoning? | https://arxiv.org/abs/2611.37452
+Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding | https://arxiv.org/abs/2612.04349
+LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction | https://arxiv.org/abs/2611.36088
+MarrBench: Can Multimodal Agents Solve Classic Vision Tasks? | https://arxiv.org/abs/2611.38006
+DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video | https://arxiv.org/abs/2611.40972
+Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation | https://arxiv.org/abs/2611.41909
+MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve? | https://arxiv.org/abs/2611.32172
+Mundo: Towards Customizable World Models | https://arxiv.org/abs/2611.37932
+Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning | https://arxiv.org/abs/2612.02557
+DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory | https://arxiv.org/abs/2612.04169
+Eidetic Code World Model | https://arxiv.org/abs/2611.28878
+WAMderer: Spatially Grounded World-Action Model for Coherent Traversals | https://arxiv.org/abs/2612.04359
+From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training | https://arxiv.org/abs/2612.05163
+PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning | https://arxiv.org/abs/2611.38268
+CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models | https://arxiv.org/abs/2612.02452
+EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback | https://arxiv.org/abs/2612.02431
+Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model | https://arxiv.org/abs/2611.39858
+DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models | https://arxiv.org/abs/2612.03900
+Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning | https://arxiv.org/abs/2611.34703
+Grounded Policy Learning for Computer Use Agents | https://arxiv.org/abs/2612.04357
+Recurloop Transformer: Superposition Across Depth and Tokens | https://arxiv.org/abs/2612.03907
+LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts? | https://arxiv.org/abs/2611.34821
+Native Scalable Memory Models with Transformers | https://arxiv.org/abs/2611.37432
+AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression | https://arxiv.org/abs/2612.05524
+GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion | https://arxiv.org/abs/2611.41506
