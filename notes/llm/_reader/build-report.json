@@ -1,10 +1,10 @@
 {
-  "date": "2026-10-14",
-  "pages": 20,
-  "notes": 18,
-  "reviewed": 14,
+  "date": "2026-12-04",
+  "pages": 21,
+  "notes": 19,
+  "reviewed": 15,
   "pending": 4,
-  "totalFormulas": 1125,
+  "totalFormulas": 1150,
   "entries": [
     {
       "file": "post-training/DPO.md",
@@ -148,6 +148,14 @@
       "formulas": 89,
       "displayFormulas": 14,
       "headings": 27,
+      "status": "revised"
+    },
+    {
+      "file": "agents/X-Harness.md",
+      "output": "agents/X-Harness.html",
+      "formulas": 25,
+      "displayFormulas": 5,
+      "headings": 34,
       "status": "revised"
     },
     {

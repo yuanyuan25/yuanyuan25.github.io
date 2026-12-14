@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-14",
+  "date": "2026-12-04",
   "scope": "Original referenced figures; formula differences are annotated in prose, not edited into image pixels.",
   "originalReferences": 90,
-  "retainedReferences": 91,
+  "retainedReferences": 92,
   "entries": [
     {
       "note": "post-training/DPO.md",
@@ -637,6 +637,12 @@
       "note": "agents/AgentGarten.md",
       "image": "agents/pic/agentgarten-method.svg",
       "sha256": "4d14b8c719e55e368bfa5d880196167cd23bf1e1a7247aea6771f788d31be0ea",
+      "review": "See note-specific explanation in revised text."
+    },
+    {
+      "note": "agents/X-Harness.md",
+      "image": "agents/pic/x-harness-method.svg",
+      "sha256": "4f9754941ca9c04cde8213a31257a30a5d74cd21c8f37137311386f9a1c7014e",
       "review": "See note-specific explanation in revised text."
     }
   ]
