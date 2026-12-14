@@ -1,0 +1,50 @@
+[Coding2Anything: Code as an Interface for Generation] | https://arxiv.org/abs/2612.11844
+[RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research] | https://arxiv.org/abs/2612.12838
+[ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments] | https://arxiv.org/abs/2612.04464
+[OpticsLab: Can LLM Agents Run Laboratory Experiments?] | https://arxiv.org/abs/2612.13082
+[VerticalExploit: Will Agents Exploit to Finish the Job?] | https://arxiv.org/abs/2612.08340
+[Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications] | https://arxiv.org/abs/2612.13254
+[Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement] | https://arxiv.org/abs/2612.15230
+[ClickWise: From Target Presence to Actionability in GUI Grounding] | https://arxiv.org/abs/2612.11116
+[Can Coding Agents Build Search Engines?] | https://arxiv.org/abs/2612.16984
+[DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?] | https://arxiv.org/abs/2612.10884
+[Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming] | https://arxiv.org/abs/2612.05429
+[3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications] | https://arxiv.org/abs/2612.17181
+[Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds] | https://arxiv.org/abs/2612.11222
+[Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots] | https://arxiv.org/abs/2612.05701
+[PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent] | https://arxiv.org/abs/2612.17172
+[Object Anchor: Scaling Instance-Centric Generative Video Rendering] | https://arxiv.org/abs/2612.14777
+[WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling] | https://arxiv.org/abs/2612.11702
+[CausalViT: A Native Causal Vision Encoder at Million-Token Scale] | https://arxiv.org/abs/2612.11463
+[Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation] | https://arxiv.org/abs/2612.15631
+[WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On] | https://arxiv.org/abs/2612.13700
+[Code Any Shape: Feedforward 3D Program Generation from a Single Image] | https://arxiv.org/abs/2612.11712
+[ManyUp: Multi-View Any Feature Upsampling] | https://arxiv.org/abs/2612.10935
+[MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion] | https://arxiv.org/abs/2612.13005
+[Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast] | https://arxiv.org/abs/2612.15464
+[StruC: Structured SVG Generation via Contour Latent Flow] | https://arxiv.org/abs/2612.15910
+[CodeV: Taming Video Generation via Agentic Coding] | https://arxiv.org/abs/2612.07890
+[Code as Pixels: Language Model Programs for Better Image Diffusion] | https://arxiv.org/abs/2612.17346
+[Unified Continuous Diffusion for Multimodal Modeling] | https://arxiv.org/abs/2612.06732
+[TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images] | https://arxiv.org/abs/2612.13699
+[MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos] | https://arxiv.org/abs/2612.16918
+[PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game] | https://arxiv.org/abs/2612.07628
+[SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale] | https://arxiv.org/abs/2612.14240
+[ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer] | https://arxiv.org/abs/2612.11007
+[UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes] | https://arxiv.org/abs/2612.07585
+[Toward Social World Models: Emergent Stories and Playable Cinematic Worlds] | https://arxiv.org/abs/2611.35062
+[MobileRUA: An Agent Framework for Household Mobile Manipulation] | https://arxiv.org/abs/2612.14377
+[Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation] | https://arxiv.org/abs/2612.09674
+[EdenLive: Real-Time Generative Rendering from Any Visual Reference] | https://arxiv.org/abs/2612.11880
+[Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation] | https://arxiv.org/abs/2611.38678
+[WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales] | https://arxiv.org/abs/2612.15097
+[Understanding and Harnessing Latent Knowledge in Large Foundation Models] | https://arxiv.org/abs/2612.17246
+[JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models] | https://arxiv.org/abs/2612.16321
+[ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training] | https://arxiv.org/abs/2612.09708
+[ECOS: Exploration-Calibrated On-Policy Self-Distillation] | https://arxiv.org/abs/2612.09310
+[MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale] | https://arxiv.org/abs/2612.07395
+[LoopMax: Aggressive Speculative Decoding for Looped Transformers] | https://arxiv.org/abs/2612.11533
+[Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model] | https://arxiv.org/abs/2612.12517
+[Quantization Everywhere with Rotated Fourier Surrogate] | https://arxiv.org/abs/2612.00568
+[Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval] | https://arxiv.org/abs/2612.17335
+[Multi-LoRA Training: Synchronization Is All Devices Don't Need] | https://arxiv.org/abs/2612.15016
