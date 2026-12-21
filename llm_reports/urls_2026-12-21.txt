@@ -1,0 +1,50 @@
+[OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics] | https://arxiv.org/abs/2612.18501
+[What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction] | https://arxiv.org/abs/2612.11568
+[From My Robot to Yours: Turning Local Experience into Transferable Robot Skills] | https://arxiv.org/abs/2612.17072
+[Just-in-Time Worlds: An Agentic World Model That Grows Where You Go] | https://arxiv.org/abs/2612.22951
+[Recurva: Explicit Recursive Self-Improvement via Nested Loops] | https://arxiv.org/abs/2612.29132
+[FEAL: The First Exam for Agentic Laboratories] | https://arxiv.org/abs/2612.25628
+[AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?] | https://arxiv.org/abs/2612.29408
+[CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications] | https://arxiv.org/abs/2612.18082
+[AuraWorld: An Agent Harness for Self-Evolving Code to World] | https://arxiv.org/abs/2612.26709
+[Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation] | https://arxiv.org/abs/2612.24800
+[SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis] | https://arxiv.org/abs/2612.20551
+[Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction] | https://arxiv.org/abs/2612.29005
+[Finding scientific opportunities for artificial intelligence] | https://arxiv.org/abs/2612.23625
+[CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information] | https://arxiv.org/abs/2612.18226
+[BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization] | https://arxiv.org/abs/2611.09218
+[HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds] | https://arxiv.org/abs/2612.22396
+[ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments] | https://arxiv.org/abs/2612.28817
+[ArcheOne-3D: Grounding Any 3D Object in the Wild] | https://arxiv.org/abs/2612.19038
+[WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence] | https://arxiv.org/abs/2612.29238
+[Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation] | https://arxiv.org/abs/2612.25958
+[Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces] | https://arxiv.org/abs/2612.18627
+[COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks] | https://arxiv.org/abs/2612.27404
+[AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models] | https://arxiv.org/abs/2612.21728
+[Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners] | https://arxiv.org/abs/2612.17541
+[OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems] | https://arxiv.org/abs/2612.19433
+[Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI] | https://arxiv.org/abs/2612.21936
+[AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue] | https://arxiv.org/abs/2612.11004
+[InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry] | https://arxiv.org/abs/2612.21257
+[Action-Conditioned Video World Model as a Generalist Robotic Data Platform] | https://arxiv.org/abs/2612.18985
+[Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space] | https://arxiv.org/abs/2612.23913
+[Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation] | https://arxiv.org/abs/2612.26075
+[Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy] | https://arxiv.org/abs/2612.22942
+[SuperArt: Articulated Object Decomposition with Consistent Superquadrics] | https://arxiv.org/abs/2612.10413
+[CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks] | https://arxiv.org/abs/2612.18192
+[StereoGraft: Training-Free Text-To-Stereo Video Generation Via Stereo Branching] | https://arxiv.org/abs/2612.29130
+[Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model] | https://arxiv.org/abs/2612.18943
+[LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence] | https://arxiv.org/abs/2612.18693
+[RoboForcing: Streaming Action-Conditioned World Models across Embodiments] | https://arxiv.org/abs/2612.28590
+[VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation] | https://arxiv.org/abs/2612.26190
+[LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence] | https://arxiv.org/abs/2612.16318
+[AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks] | https://arxiv.org/abs/2612.23279
+[Cheap to Adapt, Easy to Attack: Shared Adversarial Vulnerabilities Across Typed Decision Models] | https://arxiv.org/abs/2612.16507
+[ArtRL: Adaptively Rewriting Tasks Online for Agentic RL] | https://arxiv.org/abs/2612.21970
+[Thanks for Failing: Better Test-Time Search from Wrong Attempts] | https://arxiv.org/abs/2612.21487
+[PEAR-Go: Learning to Use Robots Efficiently] | https://arxiv.org/abs/2612.29072
+[360°-JEPA: Latent Prediction Is All You Need] | https://arxiv.org/abs/2612.22573
+[Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses] | https://arxiv.org/abs/2612.21769
+[NexTron: Next-Generation Training Engine for Frontier Models] | https://arxiv.org/abs/2612.20313
+[ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices] | https://arxiv.org/abs/2612.29160
+[StreamJIT: Duplex inference for Timely Proactive Video Interaction] | https://arxiv.org/abs/2612.15490
