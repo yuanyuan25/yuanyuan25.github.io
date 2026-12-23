@@ -38,7 +38,7 @@ yuan-notes/
 └── templates/article.html # 通用文章模板
 ```
 
-目前已有大模型周报，以及 19 篇大模型笔记（15 篇有正文，4 篇标为待补）。「生活」收录居住与教育等日常资料，放在主导航和首页分类的最后；文档总结用于工作与技术资料，实践记录保留栏目入口。
+目前已有大模型周报，以及 20 篇大模型笔记（16 篇有正文，4 篇标为待补）。「生活」收录居住与教育等日常资料，放在主导航和首页分类的最后；文档总结用于工作与技术资料，实践记录保留栏目入口。
 
 ## 生活参考资料
 
@@ -83,9 +83,9 @@ python3 -m http.server 8000
 
 - `notes/llm/post-training/`：偏好与策略优化、更新方向与泛化、预测与自蒸馏；[OPSFT 精读](notes/llm/post-training/OPSFT.html) 核对逐参数符号约束、两级投影与三种实验协议。
 - `notes/llm/infra/`：模型基础、训练与并行、推理与性能；后续加入集群与调度。
-- `notes/llm/agents/`：智能体与交互学习；[AgentGarten 精读](notes/llm/agents/AgentGarten.html) 包含方法图、核心推导、实验口径与复现入口；[X-Harness 精读](notes/llm/agents/X-Harness.html) 核对闭环程序、回归检查、在线救援与实机证据边界。
+- `notes/llm/agents/` 收录智能体课程与论文精读。[斯坦福 CS329Z 智能体工程](notes/llm/agents/CS329Z.html) 整理逐讲视频、讲义、作业与 104 道公开评测题。[AgentGarten 精读](notes/llm/agents/AgentGarten.html) 包含方法图、核心推导、实验口径与复现入口。[X-Harness 精读](notes/llm/agents/X-Harness.html) 核对闭环程序、回归检查、在线救援与实机证据边界。
 
-分类随实际内容扩展，按论文主要研究问题归类；交叉方向可在摘要和正文中说明。当前涵盖后训练、Infra 和智能体，其中 AgentGarten 属于「智能体 → 世界模型与交互学习」，X-Harness 属于「智能体 → 具身智能与策略执行」。
+分类随实际内容扩展，按主要研究问题归类。当前涵盖后训练、Infra 和智能体。智能体下的 CS329Z 属于「智能体工程与评测」，AgentGarten 属于「世界模型与交互学习」，X-Harness 属于「具身智能与策略执行」。
 
 一级目录采用稳定的英文名称；二级主题在侧栏配置中维护，暂不继续拆分文件夹，避免笔记少时层级过深。文章标题与文件名可保持中文。图片与所属笔记一起维护于各目录的 `pic/`。
 

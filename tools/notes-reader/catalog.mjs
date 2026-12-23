@@ -10,15 +10,17 @@ export const sections=[
   ['训练与并行',['infra/混合精度.md','infra/分布式训练-数据并行.md','infra/分布式训练-模型并行.md','infra/分布式训练-流水线并行.md']],
   ['推理与性能',['infra/显存分析.md','infra/Flash_attention.md']],
  ]},
- {id:'agents',title:'智能体',description:'研究智能体如何在可执行环境中观察、行动和积累经验，核对闭环指标、记忆收益与泛化边界。',groups:[
+ {id:'agents',title:'智能体',description:'从检索、工具调用与任务评测入手，研究智能体如何在环境中观察、行动和积累经验。',groups:[
+  ['智能体工程与评测',['agents/CS329Z.md']],
   ['世界模型与交互学习',['agents/AgentGarten.md']],
   ['具身智能与策略执行',['agents/X-Harness.md']],
  ]},
 ];
 export const pending=new Set(['PPO','GRPO','GXPO','MLA']);
-export const titles={'X-Harness':'X-Harness 机器人策略执行框架精读',OPSFT:'OPSFT 更新方向与泛化精读',AgentGarten:'AgentGarten 论文精读',DPO:'DPO：偏好、奖励与 PPO',PPO:'PPO',GRPO:'GRPO',GXPO:'GXPO','pair-grpo-family':'Pair-GRPO 精读',MTP:'MTP 多 token 预测','SD-Zero':'SD-Zero 精读',transformer结构:'Transformer 与 RoPE',激活函数:'激活函数与 SwiGLU',MLA:'MLA',混合精度:'混合精度','分布式训练-数据并行':'数据并行、ZeRO 与 FSDP','分布式训练-模型并行':'TP、EP、SP 与 CP','分布式训练-流水线并行':'流水线并行',显存分析:'参数量、显存与计算量',Flash_attention:'FlashAttention','revision-notes':'修订与公式核对'};
+export const titles={CS329Z:'斯坦福 CS329Z · 智能体工程','X-Harness':'X-Harness 机器人策略执行框架精读',OPSFT:'OPSFT 更新方向与泛化精读',AgentGarten:'AgentGarten 论文精读',DPO:'DPO：偏好、奖励与 PPO',PPO:'PPO',GRPO:'GRPO',GXPO:'GXPO','pair-grpo-family':'Pair-GRPO 精读',MTP:'MTP 多 token 预测','SD-Zero':'SD-Zero 精读',transformer结构:'Transformer 与 RoPE',激活函数:'激活函数与 SwiGLU',MLA:'MLA',混合精度:'混合精度','分布式训练-数据并行':'数据并行、ZeRO 与 FSDP','分布式训练-模型并行':'TP、EP、SP 与 CP','分布式训练-流水线并行':'流水线并行',显存分析:'参数量、显存与计算量',Flash_attention:'FlashAttention','revision-notes':'修订与公式核对'};
 // Short discovery text for cards; the complete Markdown remains in each article.
 export const summaries={
+ CS329Z:'2026 年秋季课程，含 19 个视频、17 份讲义、两次作业和 104 道公开评测题。以 GPU 调度题为例，拆解评分规则。',
  'X-Harness':'把推理写成闭环程序：七项设计研究、演化回归检查、触发式救援，以及实验口径和实机证据的边界。',
  OPSFT:'逐参数符号约束如何转移 on-policy 泛化收益：完整推导、两级投影、三种协议与精度和预算边界。',
  AgentGarten:'程序维护世界、神经模型生成观察、Agent 继承经验：推导 exact replay 与精确 R1/R2，核对实时性能和学习证据。',
@@ -40,4 +42,4 @@ export const summaries={
  Flash_attention:'从稳定 Softmax 推导分块计算与在线合并，理解 FlashAttention 如何减少显存读写。',
 };
 
-export const articleDates={'X-Harness':'2026-12-04',OPSFT:'2026-10-13',AgentGarten:'2026-10-12'};
+export const articleDates={CS329Z:'2026-12-23','X-Harness':'2026-12-04',OPSFT:'2026-10-13',AgentGarten:'2026-10-12'};

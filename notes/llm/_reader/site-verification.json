@@ -1,7 +1,7 @@
 {
   "passed": true,
   "mode": "Local HTTP with external requests blocked",
-  "pageChecks": 60,
+  "pageChecks": 62,
   "functions": [
     "Shared site brand, navigation, footer, colors, typography and header geometry",
     "Learning notes active in global navigation",
@@ -260,6 +260,15 @@
       "pageWidth": 1500,
       "width": 1500,
       "formulas": 85,
+      "contentAligned": true,
+      "tocWithinLayout": true
+    },
+    {
+      "file": "notes/llm/agents/CS329Z.html",
+      "viewport": 1500,
+      "pageWidth": 1500,
+      "width": 1500,
+      "formulas": 0,
       "contentAligned": true,
       "tocWithinLayout": true
     },
@@ -530,6 +539,15 @@
       "pageWidth": 390,
       "width": 390,
       "formulas": 85,
+      "contentAligned": true,
+      "tocWithinLayout": true
+    },
+    {
+      "file": "notes/llm/agents/CS329Z.html",
+      "viewport": 390,
+      "pageWidth": 390,
+      "width": 390,
+      "formulas": 0,
       "contentAligned": true,
       "tocWithinLayout": true
     },

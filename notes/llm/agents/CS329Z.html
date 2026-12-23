@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>斯坦福 CS329Z · 智能体工程 | 知行手记 · Yuan’s Notes</title><link rel="icon" href="../../../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="../../../assets/site.css"><link rel="stylesheet" href="../_reader/katex/katex.min.css"><link rel="stylesheet" href="../_reader/reader.css"><script defer src="../_reader/search-data.js"></script><script defer src="../_reader/reader.js"></script></head>
+<body data-root="../" class="notes-reader article-page"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div>
+<header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../../" aria-label="知行手记首页">
+        <span class="brand-mark" aria-hidden="true">知</span>
+        <span><span class="brand-name">知行手记</span><span class="brand-subtitle">Yuan’s Notes</span></span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="../../../">首页</a>
+        <a href="../../../llm_reports/">大模型周报</a>
+        <a href="../../" aria-current="page">学习笔记</a>
+        <a href="../../../summaries/">文档总结</a>
+        <a href="../../../practice/">实践记录</a>
+        <a href="../../../life/">生活</a>
+      </nav>
+    </div>
+  </header>
+<div class="reader-toolbar"><div class="shell reader-toolbar-inner"><button class="menu-toggle" type="button" aria-label="打开笔记导航" aria-controls="note-navigation" aria-expanded="false"><span aria-hidden="true">☰</span><span>目录</span></button><nav class="reader-breadcrumb" aria-label="当前位置"><a href="../../">学习笔记</a><span aria-hidden="true">/</span><a href="../">大模型</a><span aria-hidden="true">/</span><a href="../#collection-agents">智能体</a></nav><button class="search-trigger" type="button" aria-label="搜索全部笔记"><span>搜索笔记</span><kbd aria-hidden="true">/</kbd></button></div></div>
+<div class="reader-layout shell has-toc">
+<aside id="note-navigation" class="sidebar" aria-label="笔记导航"><a class="overview"  href="../">大模型笔记 <span>20 篇</span></a><section class="nav-section nav-post-training" aria-labelledby="nav-post-training"><div class="nav-section-heading"><h2 id="nav-post-training">后训练</h2><span>8 篇</span></div><div class="nav-group"><h3>偏好与策略优化</h3><div class="nav-items"><a  href="../post-training/DPO.html">DPO：偏好、奖励与 PPO</a><a  href="../post-training/PPO.html">PPO<span class="pending-dot" title="待补">待补</span></a><a  href="../post-training/GRPO.html">GRPO<span class="pending-dot" title="待补">待补</span></a><a  href="../post-training/GXPO.html">GXPO<span class="pending-dot" title="待补">待补</span></a><a  href="../post-training/pair-grpo-family.html">Pair-GRPO 精读</a></div></div><div class="nav-group"><h3>更新方向与泛化</h3><div class="nav-items"><a  href="../post-training/OPSFT.html">OPSFT 更新方向与泛化精读</a></div></div><div class="nav-group"><h3>预测与自蒸馏</h3><div class="nav-items"><a  href="../post-training/MTP.html">MTP 多 token 预测</a><a  href="../post-training/SD-Zero.html">SD-Zero 精读</a></div></div></section><section class="nav-section nav-infra" aria-labelledby="nav-infra"><div class="nav-section-heading"><h2 id="nav-infra">Infra</h2><span>9 篇</span></div><div class="nav-group"><h3>模型基础</h3><div class="nav-items"><a  href="../infra/transformer%E7%BB%93%E6%9E%84.html">Transformer 与 RoPE</a><a  href="../infra/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">激活函数与 SwiGLU</a><a  href="../infra/MLA.html">MLA<span class="pending-dot" title="待补">待补</span></a></div></div><div class="nav-group"><h3>训练与并行</h3><div class="nav-items"><a  href="../infra/%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6.html">混合精度</a><a  href="../infra/%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83-%E6%95%B0%E6%8D%AE%E5%B9%B6%E8%A1%8C.html">数据并行、ZeRO 与 FSDP</a><a  href="../infra/%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83-%E6%A8%A1%E5%9E%8B%E5%B9%B6%E8%A1%8C.html">TP、EP、SP 与 CP</a><a  href="../infra/%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83-%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%B9%B6%E8%A1%8C.html">流水线并行</a></div></div><div class="nav-group"><h3>推理与性能</h3><div class="nav-items"><a  href="../infra/%E6%98%BE%E5%AD%98%E5%88%86%E6%9E%90.html">参数量、显存与计算量</a><a  href="../infra/Flash_attention.html">FlashAttention</a></div></div></section><section class="nav-section nav-agents" aria-labelledby="nav-agents"><div class="nav-section-heading"><h2 id="nav-agents">智能体</h2><span>3 篇</span></div><div class="nav-group"><h3>智能体工程与评测</h3><div class="nav-items"><a aria-current="page" href="CS329Z.html">斯坦福 CS329Z · 智能体工程</a></div></div><div class="nav-group"><h3>世界模型与交互学习</h3><div class="nav-items"><a  href="AgentGarten.html">AgentGarten 论文精读</a></div></div><div class="nav-group"><h3>具身智能与策略执行</h3><div class="nav-items"><a  href="X-Harness.html">X-Harness 机器人策略执行框架精读</a></div></div></section><div class="sidebar-foot"><a href="../revision-notes.html">修订与公式核对 ↗</a><p>Infra 预留：集群与调度</p></div></aside>
+<main id="main" class="document"><div class="article-meta"><span>智能体 · 智能体工程与评测</span><span class="note-status ">笔记</span></div><div class="article-tools"><a href="CS329Z.md">Markdown 源文</a><button type="button" class="print-button">打印 / PDF</button></div><article><h1 id="斯坦福-cs329z-智能体工程">斯坦福 CS329Z · 智能体工程</h1><details class="toc toc-inline"><summary>本文目录 <span>8 个章节 · 展开查看</span></summary><nav aria-label="本篇章节"><a class="toc-level-2" href="#%E4%B8%A4%E6%AC%A1%E4%BD%9C%E4%B8%9A%E4%B8%8E%E8%AF%BE%E7%A8%8B%E9%A1%B9%E7%9B%AE">两次作业与课程项目</a><a class="toc-level-2" href="#%E8%A7%86%E9%A2%91%E4%B8%8E%E8%AE%B2%E4%B9%89">视频与讲义</a><a class="toc-level-3" href="#%E4%BB%8E%E6%A3%80%E7%B4%A2%E5%88%B0%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8">从检索到工具调用</a><a class="toc-level-3" href="#%E8%AE%B0%E5%BF%86-%E5%8D%8F%E4%BD%9C%E4%B8%8E%E4%BC%98%E5%8C%96">记忆、协作与优化</a><a class="toc-level-3" href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%84%E6%B5%8B">数据与评测</a><a class="toc-level-3" href="#%E5%AE%89%E5%85%A8%E4%B8%8E%E5%BA%94%E7%94%A8">安全与应用</a><a class="toc-level-2" href="#104-%E9%81%93%E5%85%AC%E5%BC%80%E8%AF%84%E6%B5%8B%E9%A2%98">104 道公开评测题</a><a class="toc-level-3" href="#%E4%BE%8B%E9%A2%98-gpu-%E8%B5%84%E6%BA%90%E7%A2%8E%E7%89%87">例题 · GPU 资源碎片</a></nav></details>
+<p><strong>Engineering AI Agents</strong> 是斯坦福大学 2026 年秋季课程，由 Diyi Yang、Michael Ryan 和 John Yang 授课。</p>
+<p><a href="https://cs329z.stanford.edu/" target="_blank" rel="noopener noreferrer">课程主页</a> · <a href="https://www.youtube.com/playlist?list=PLPRcF5HR02_U" target="_blank" rel="noopener noreferrer">Stanford Online 视频合集</a><br>
+<a href="https://github.com/cs329z" target="_blank" rel="noopener noreferrer">GitHub 作业与代码</a> · <a href="https://cs329z.stanford.edu/hw2-submissions/" target="_blank" rel="noopener noreferrer">104 道评测题</a></p>
+<h2 id="两次作业与课程项目">两次作业与课程项目</h2>
+<p>以邮件助手为例，怎样让它找到正确的邮件并据此回答问题？如果它碰巧猜对了答案，评分程序能发现它引用了错误的邮件吗？这两个问题分别对应两次作业中开发者和出题者的视角。</p>
+<ul>
+<li><strong><a href="https://github.com/cs329z/assignment1-harness" target="_blank" rel="noopener noreferrer">作业一 · 搭建智能体执行框架</a></strong>。从邮件优先级、检索和问答入手，逐步接入工具与记忆。可以先用固定的模型回复测试执行逻辑，再用真实模型检查任务表现。</li>
+<li><strong><a href="https://github.com/cs329z/assignment2-evals" target="_blank" rel="noopener noreferrer">作业二 · 设计评测任务</a></strong>。从仓库里的 <code>tasks/humaneval-0</code> 示例入手，尝试把题面、运行环境、参考解和自动评分脚本打包成一道 Harbor 任务。</li>
+<li><strong><a href="https://cs329z.stanford.edu/project.html" target="_blank" rel="noopener noreferrer">课程项目</a></strong>。自选一个应用场景，先确定测试样本和成功标准，再搭建系统，与基线比较并分析失败案例。</li>
+</ul>
+<h2 id="视频与讲义">视频与讲义</h2>
+<p>点击主题打开视频，PDF 链接直达讲义。10 月 7 日的框架课另有<a href="https://github.com/cs329z/lecture5-frameworks" target="_blank" rel="noopener noreferrer">配套 Notebook</a>。</p>
+<blockquote>
+<p>2026 年 12 月 23 日核对时，播放列表有 18 个视频。下表按<a href="https://cs329z.stanford.edu/#schedule" target="_blank" rel="noopener noreferrer">官方课表</a>收录全部 19 个，包括合集里缺少的 <strong>11 月 16 日 SWE-bench 客座讲座</strong>。</p>
+</blockquote>
+<div class="course-schedule">
+<h3 id="从检索到工具调用">从检索到工具调用</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>课程视频</th>
+<th>讲义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09/23</td>
+<td><a href="https://youtu.be/DGI4vucR71w" target="_blank" rel="noopener noreferrer">智能体与固定工作流有何区别</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture01.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>09/28</td>
+<td><a href="https://youtu.be/Vr1NzH8bT44" target="_blank" rel="noopener noreferrer">解码、结构化输出与上下文工程</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>09/30</td>
+<td><a href="https://youtu.be/psLc-46GqY0" target="_blank" rel="noopener noreferrer">检索增强生成（RAG）与重排</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture03.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>10/05</td>
+<td><a href="https://youtu.be/s0S38lz6O7M" target="_blank" rel="noopener noreferrer">工具调用、函数接口与 MCP</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture04.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>10/07</td>
+<td><a href="https://youtu.be/q0Q-Hy8TTps" target="_blank" rel="noopener noreferrer">用 DSPy 和 LangGraph 编排任务</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>10/12</td>
+<td><a href="https://youtu.be/JC_pLC5EX_w" target="_blank" rel="noopener noreferrer">ReAct、CodeAct 与上下文管理</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture06.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="记忆-协作与优化">记忆、协作与优化</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>课程视频</th>
+<th>讲义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10/14</td>
+<td><a href="https://youtu.be/qh5tP6PBZ6U" target="_blank" rel="noopener noreferrer">智能体的记忆架构与遗忘机制</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture07.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>10/19</td>
+<td><a href="https://youtu.be/TlX_ft_PQIM" target="_blank" rel="noopener noreferrer">多智能体如何分工与交接</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>10/21</td>
+<td><a href="https://youtu.be/e_m99aR7_3Q" target="_blank" rel="noopener noreferrer">何时优化提示词，何时更新权重</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture09.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="数据与评测">数据与评测</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>课程视频</th>
+<th>讲义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10/26</td>
+<td><a href="https://youtu.be/7GW-9ug2nvw" target="_blank" rel="noopener noreferrer">Terminal-Bench 如何评测终端任务</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture10.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>10/28</td>
+<td><a href="https://youtu.be/HbgZFwWj4vY" target="_blank" rel="noopener noreferrer">从执行轨迹、示范和反馈中收集数据</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture11.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>11/02</td>
+<td><a href="https://youtu.be/y2cwbmOy12U" target="_blank" rel="noopener noreferrer">数据筛选与标注质量</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture12.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>11/04</td>
+<td><a href="https://youtu.be/_iVIugwpiUI" target="_blank" rel="noopener noreferrer">如何设计任务、环境、停止条件与评分器</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture13.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>11/09</td>
+<td><a href="https://youtu.be/aDHf1r6ZZRA" target="_blank" rel="noopener noreferrer">吴恩达与 Diyi Yang 对谈</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>11/11</td>
+<td><a href="https://youtu.be/J61-q-mk9y0" target="_blank" rel="noopener noreferrer">LLM 评审、评分偏差与重复试验</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture15.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>11/16</td>
+<td><a href="https://youtu.be/heiGKFgvJvk" target="_blank" rel="noopener noreferrer">SWE-bench 如何评测软件工程任务</a></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="安全与应用">安全与应用</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>课程视频</th>
+<th>讲义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11/18</td>
+<td><a href="https://youtu.be/svGRZtwuUs4" target="_blank" rel="noopener noreferrer">工具权限、隐私与提示注入防护</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture17.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>11/30</td>
+<td><a href="https://youtu.be/kx6314HoVPI" target="_blank" rel="noopener noreferrer">编程智能体如何理解和修改代码</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture18.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+<tr>
+<td>12/02</td>
+<td><a href="https://youtu.be/qGPH0rxoBwE" target="_blank" rel="noopener noreferrer">个人智能体何时该主动行动</a></td>
+<td><a href="https://web.stanford.edu/class/cs329z/slides/lecture19.pdf" target="_blank" rel="noopener noreferrer">PDF</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="104-道公开评测题">104 道公开评测题</h2>
+<p><a href="https://cs329z.stanford.edu/hw2-submissions/" target="_blank" rel="noopener noreferrer">在线题库</a>收录了学生为作业二设计的匿名任务。每道题都能查看题面、测试、参考解、报告和 5 次模型运行记录。可以在 <a href="https://github.com/cs329z/hw2-submissions" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>查看文件，也可以从 <a href="https://github.com/cs329z/hw2-submissions/releases/tag/v1" target="_blank" rel="noopener noreferrer">v1 发布页</a>按题下载。</p>
+<h3 id="例题-gpu-资源碎片">例题 · GPU 资源碎片</h3>
+<p>两张 GPU 各空出一半容量，下一个任务却要独占一整张卡。总量够，任务仍然排不进去。<a href="https://github.com/cs329z/hw2-submissions/blob/main/tasks/k8s-gpu-frag-scheduler/instruction.md" target="_blank" rel="noopener noreferrer">这道 Kubernetes 调度题</a>要求智能体编写调度插件。调度器只能看到已经到达的任务，一旦分配就不能撤回。</p>
+<p>评测用 5 组隐藏工作负载，每组占 0.2 分。要拿到一组的分数，插件必须同时超过各项指标对应的最佳基线。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最终 GPU 碎片量</td>
+<td>至少降低 7%</td>
+</tr>
+<tr>
+<td>调度过程中的平均 GPU 碎片量</td>
+<td>至少降低 3%</td>
+</tr>
+<tr>
+<td>最终 GPU 容量分配率</td>
+<td>至少提高 0.5 个百分点</td>
+</tr>
+</tbody>
+</table></div>
+<p>读<a href="https://cs329z.stanford.edu/hw2-submissions/task/?id=k8s-gpu-frag-scheduler&amp;run=1" target="_blank" rel="noopener noreferrer">模型运行记录</a>时，可以先看智能体在开发集上检查了哪几项指标，再对照评分结果。即使最终分配率提高了，过程中积累的碎片过多，也可能让这一组得零分。</p>
+<p>想继续看智能体如何从执行结果中学习，可以接着读 <a href="AgentGarten.html">AgentGarten 的经验继承机制</a>和 <a href="X-Harness.html">X-Harness 的闭环执行与失败恢复</a>。</p>
+</article><footer class="article-footer"><a href="../">← 返回全部笔记</a><span>2026-12-23 修订 · 公式可复制 · 图片可放大</span></footer></main>
+<aside class="toc toc-rail" aria-label="本文目录"><p class="eyebrow">本文目录</p><nav aria-label="本篇章节"><a class="toc-level-2" href="#%E4%B8%A4%E6%AC%A1%E4%BD%9C%E4%B8%9A%E4%B8%8E%E8%AF%BE%E7%A8%8B%E9%A1%B9%E7%9B%AE">两次作业与课程项目</a><a class="toc-level-2" href="#%E8%A7%86%E9%A2%91%E4%B8%8E%E8%AE%B2%E4%B9%89">视频与讲义</a><a class="toc-level-3" href="#%E4%BB%8E%E6%A3%80%E7%B4%A2%E5%88%B0%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8">从检索到工具调用</a><a class="toc-level-3" href="#%E8%AE%B0%E5%BF%86-%E5%8D%8F%E4%BD%9C%E4%B8%8E%E4%BC%98%E5%8C%96">记忆、协作与优化</a><a class="toc-level-3" href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AF%84%E6%B5%8B">数据与评测</a><a class="toc-level-3" href="#%E5%AE%89%E5%85%A8%E4%B8%8E%E5%BA%94%E7%94%A8">安全与应用</a><a class="toc-level-2" href="#104-%E9%81%93%E5%85%AC%E5%BC%80%E8%AF%84%E6%B5%8B%E9%A2%98">104 道公开评测题</a><a class="toc-level-3" href="#%E4%BE%8B%E9%A2%98-gpu-%E8%B5%84%E6%BA%90%E7%A2%8E%E7%89%87">例题 · GPU 资源碎片</a></nav><a class="back-top" href="#main">回到顶部 ↑</a></aside>
+</div><footer class="site-footer"><div class="shell footer-inner"><p>知行手记 · Yuan’s Notes</p><p>记录所学，沉淀所思。</p></div></footer>
+<dialog id="search-dialog" aria-label="搜索笔记"><div class="search-head"><label for="search-input" class="sr-only">输入关键词</label><input id="search-input" type="search" placeholder="搜索标题、正文、公式关键词…" autocomplete="off"><button class="close-dialog" type="button" aria-label="关闭搜索">关闭</button></div><p class="search-hint" aria-live="polite">支持全文检索 · Esc 关闭</p><ul class="search-results"></ul></dialog>
+<dialog id="image-dialog" aria-label="原图预览"><div class="image-controls"><a class="original-image" target="_blank" rel="noopener">打开原图 ↗</a><button class="close-dialog" type="button">关闭</button></div><img alt=""><p class="image-caption"></p></dialog><div class="toast" role="status"></div></body></html>

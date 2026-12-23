@@ -159,6 +159,8 @@ html { scroll-padding-top: var(--reader-offset); }
  .card-grid { grid-template-columns: 1fr; gap: 12px; }
  .note-card { padding: 19px 20px; }
  .document { padding: 21px 18px; }
+ .course-schedule th, .course-schedule td { padding-inline: 8px; min-width: 0; }
+ .course-schedule tr > :is(:first-child, :last-child) { width: 1%; white-space: nowrap; }
  .article-meta { flex-wrap: wrap; gap: 8px; }
  .formula { padding: 28px 12px 16px; }
  .reading-hint { width: 100%; margin: 2px 0 0; }
